@@ -1,5 +1,6 @@
 import { animate, stagger } from 'animejs'
 import { forwardRef, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   ArrowRight,
   BadgeCheck,
@@ -26,6 +27,7 @@ import {
   X,
 } from 'lucide-react'
 import { brand, contact } from './data/brand'
+import { eventFeaturedPhotoIds, eventGroups, eventHighlights, eventInfo, eventPhotos } from './data/eventPhotos'
 import { featuredProduct, products } from './data/products'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
@@ -43,6 +45,7 @@ const CONTACT_HREF = contact.zalo || `mailto:${contact.email}`
 const CONTACT_LINK_PROPS = contact.zalo ? { target: '_blank', rel: 'noreferrer' } : {}
 const CONTACT_ACTION_LABEL = contact.zalo ? 'Tư vấn riêng' : 'Yêu cầu tư vấn riêng'
 const ContactIcon = contact.zalo ? MessageCircle : Mail
+const EVENT_GALLERY_BATCH_SIZE = 48
 const COMPLEMENT_CATEGORY_ORDER = ['Hoa tai', 'Vòng cổ', 'Vòng tay', 'Nhẫn', 'Vòng kiềng']
 const MATCH_SLOT_LABELS = {
   'Hoa tai': 'Gần gương mặt',
@@ -331,7 +334,7 @@ const getRoutePath = (route) => {
   if (route.name === 'home') return '/'
   if (route.name === 'collection') return getCategoryPath(route.category)
   if (route.name === 'concierge') return '/concierge'
-  if (route.name === 'matching') return '/matching'
+  if (route.name === 'event') return '/event'
   if (route.name === 'care') return '/care'
   if (route.name === 'about') return '/about'
   if (route.name === 'contact') return '/contact'
@@ -370,12 +373,12 @@ const getRouteSeo = (route, product) => {
     }
   }
 
-  if (route.name === 'matching') {
+  if (route.name === 'event') {
     return {
-      title: `Phối món trang sức ngọc | ${BRAND_NAME}`,
-      description: 'Xem gợi ý phối hoa tai, vòng cổ, vòng tay, nhẫn và vòng kiềng theo sắc ngọc, chi tiết kim loại và cảm giác đeo.',
-      image: DEFAULT_SOCIAL_IMAGE,
-      imageAlt: `Gợi ý phối món trang sức ngọc ${BRAND_NAME}`,
+      title: `Sự kiện Hà Nội tháng 1/2026 | ${BRAND_NAME}`,
+      description: `Xem ${eventInfo.totalPhotos} khoảnh khắc thật từ sự kiện ${BRAND_NAME} tại Hà Nội tháng 1/2026: khách xem ngọc, thử dáng đeo và tư vấn trực tiếp.`,
+      image: eventPhotos[16]?.src || DEFAULT_SOCIAL_IMAGE,
+      imageAlt: `Sự kiện ${BRAND_NAME} tại Hà Nội tháng 1/2026`,
     }
   }
 
@@ -630,8 +633,8 @@ function parseRoute(pathname = window.location.pathname) {
     return { name: 'concierge' }
   }
 
-  if (path === '/matching') {
-    return { name: 'matching' }
+  if (path === '/event' || path === '/matching') {
+    return { name: 'event' }
   }
 
   if (path === '/care') {
@@ -1113,8 +1116,8 @@ function App() {
             />
           ) : route.name === 'concierge' ? (
             <ConciergePage onNavigate={navigate} />
-          ) : route.name === 'matching' ? (
-            <MatchingPage products={products} onSelect={openProduct} />
+          ) : route.name === 'event' ? (
+            <EventPage />
           ) : route.name === 'care' ? (
             <CarePage onNavigate={navigate} />
           ) : route.name === 'about' ? (
@@ -1283,71 +1286,252 @@ function ConciergePage({ onNavigate }) {
   )
 }
 
-function MatchingPage({ products, onSelect }) {
-  const [selectedId, setSelectedId] = useState('cnp-003')
-  const selectedProduct = products.find((product) => product.id === selectedId) || products[0]
-  const matchedSet = useMemo(() => getMatchedProducts(selectedProduct, 4), [selectedProduct])
-  const selectedProfile = getProductProfile(selectedProduct)
+function EventPage() {
+  const eventRef = useRef(null)
+  const [activeGroup, setActiveGroup] = useState('all')
+  const [visibleCount, setVisibleCount] = useState(EVENT_GALLERY_BATCH_SIZE)
+  const [activePhotoIndex, setActivePhotoIndex] = useState(null)
+  const featuredPhotos = useMemo(() => (
+    eventFeaturedPhotoIds
+      .map((id) => eventPhotos.find((photo) => photo.id === id))
+      .filter(Boolean)
+  ), [])
+  const filteredPhotos = useMemo(() => (
+    activeGroup === 'all'
+      ? eventPhotos
+      : eventPhotos.filter((photo) => photo.group === activeGroup)
+  ), [activeGroup])
+  const visiblePhotos = filteredPhotos.slice(0, visibleCount)
+  const activePhoto = activePhotoIndex === null ? null : filteredPhotos[activePhotoIndex]
+  const hiddenPhotoCount = Math.max(0, filteredPhotos.length - visiblePhotos.length)
+  const stats = [
+    [MapPin, 'Địa điểm', eventInfo.location],
+    [Clock3, 'Thời gian', eventInfo.date],
+    [Images, 'Khoảnh khắc', `${eventInfo.totalPhotos} ảnh`],
+  ]
+
+  const openPhoto = useCallback((photo) => {
+    const index = filteredPhotos.findIndex((item) => item.id === photo.id)
+    if (index >= 0) setActivePhotoIndex(index)
+  }, [filteredPhotos])
+
+  const closeLightbox = useCallback(() => {
+    setActivePhotoIndex(null)
+  }, [])
+
+  const moveLightbox = useCallback((direction) => {
+    setActivePhotoIndex((current) => {
+      if (current === null || !filteredPhotos.length) return current
+      return (current + direction + filteredPhotos.length) % filteredPhotos.length
+    })
+  }, [filteredPhotos.length])
+
+  useEffect(() => {
+    setVisibleCount(EVENT_GALLERY_BATCH_SIZE)
+    setActivePhotoIndex(null)
+  }, [activeGroup])
+
+  useEffect(() => {
+    const root = eventRef.current
+    if (!root || prefersReducedMotion()) return
+
+    const galleryItems = Array.from(root.querySelectorAll('.event-photo-button')).slice(0, 24)
+    if (!galleryItems.length) return
+
+    animate(galleryItems, {
+      opacity: [0, 1],
+      translateY: [22, 0],
+      filter: ['blur(8px)', 'blur(0px)'],
+      duration: 420,
+      easing: 'outCubic',
+      delay: stagger(24),
+    })
+  }, [activeGroup, visibleCount])
+
+  useEffect(() => {
+    if (!activePhoto) return undefined
+
+    const previousOverflow = document.body.style.overflow
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') closeLightbox()
+      if (event.key === 'ArrowLeft') moveLightbox(-1)
+      if (event.key === 'ArrowRight') moveLightbox(1)
+    }
+
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [activePhoto, closeLightbox, moveLightbox])
 
   return (
-    <section className="luxury-page section matching-page">
-      <div className="luxury-page-hero matching-hero reveal-up">
-        <div>
-          <h1>Phối theo sắc ngọc.</h1>
+    <section className="luxury-page section event-page" ref={eventRef}>
+      <div className="event-hero reveal-up">
+        <div className="event-hero-copy">
+          <p className="section-kicker">{eventInfo.eyebrow}</p>
+          <h1>Gặp ngọc tại Hà Nội.</h1>
           <p>
-            Bắt đầu từ một thiết kế chính, rồi thêm món đi cùng khi thật hợp.
+            Một buổi gặp riêng vào tháng 1/2026, nơi khách có thể chạm, thử và nhìn sắc ngọc dưới ánh sáng thật.
           </p>
-          <a className="button secondary" href="#match-builder">
-            Khám phá cách phối
-          </a>
+          <div className="event-stat-row" aria-label="Thông tin sự kiện">
+            {stats.map(([Icon, label, value]) => (
+              <span key={label}>
+                <Icon size={18} />
+                <small>{label}</small>
+                <strong>{value}</strong>
+              </span>
+            ))}
+          </div>
         </div>
-        <div className="match-selector" aria-label="Chọn thiết kế chính để phối">
-          {products.map((product) => (
+        <div className="event-hero-gallery" aria-label="Ảnh nổi bật từ sự kiện">
+          {featuredPhotos.map((photo, index) => (
+            <figure className={`event-hero-card ${index === 0 ? 'is-main' : ''}`} key={photo.id}>
+              <OptimizedImage
+                src={photo.src}
+                alt={photo.alt}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : undefined}
+                width={photo.width}
+                height={photo.height}
+                sizes={index === 0 ? '(max-width: 860px) 92vw, 42vw' : '(max-width: 860px) 44vw, 18vw'}
+              />
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <div className="event-story-grid reveal-stagger">
+        {eventHighlights.map((highlight, index) => (
+          <article className="event-highlight-card" key={highlight.title}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h2>{highlight.title}</h2>
+            <p>{highlight.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div className="event-gallery-section" id="event-gallery">
+        <div className="event-gallery-heading reveal-up">
+          <div>
+            <p className="section-kicker">Thư viện sự kiện</p>
+            <h2>{eventInfo.totalPhotos} khoảnh khắc thật.</h2>
+          </div>
+          <p>
+            Ảnh được chia theo góc chụp để khách xem nhanh không khí, chi tiết sản phẩm và những khoảnh khắc tại buổi gặp.
+          </p>
+        </div>
+
+        <div className="event-gallery-controls reveal-up" aria-label="Lọc ảnh sự kiện">
+          {eventGroups.map((group) => (
             <button
-              key={product.id}
+              key={group.id}
               type="button"
-              className={product.id === selectedProduct.id ? 'is-selected' : ''}
-              onClick={() => setSelectedId(product.id)}
+              className={group.id === activeGroup ? 'filter-chip is-active' : 'filter-chip'}
+              aria-pressed={group.id === activeGroup}
+              onClick={() => setActiveGroup(group.id)}
             >
-              <span>{product.category}</span>
-              <strong>{product.name}</strong>
+              {group.label}
             </button>
           ))}
         </div>
-      </div>
-      <div className="match-builder reveal-stagger" id="match-builder">
-        <button className="match-base-card" type="button" onClick={() => onSelect(selectedProduct)}>
-          <ProductImageFrame
-            src={selectedProduct.previewImage}
-            alt={selectedProduct.name}
-            className="match-base-image"
-            loading="eager"
-            sizes="(max-width: 860px) 100vw, 34vw"
-          />
-          <span>
-            <small>Thiết kế chính</small>
-            <strong>{selectedProduct.name}</strong>
-            <em>{selectedProduct.shortDescription}</em>
-            <span className="match-base-tags" aria-label="Đặc điểm món chính">
-              <b>{selectedProfile.color}</b>
-              {selectedProfile.metal !== 'không rõ' && <b>{selectedProfile.metal}</b>}
-              {selectedProfile.mood.slice(0, 2).map((mood) => <b key={mood}>{mood}</b>)}
-            </span>
-          </span>
-        </button>
-        <div className="match-set">
-          {matchedSet.map((match) => (
-            <MatchProductCard
-              key={match.product.id}
-              item={match.product}
-              reason={match.reason}
-              signals={match.signals}
-              onSelect={onSelect}
+
+        <div className="event-gallery-count" aria-live="polite">
+          Đang hiển thị {visiblePhotos.length} / {filteredPhotos.length} ảnh
+        </div>
+
+        <div className="event-photo-grid reveal-stagger">
+          {visiblePhotos.map((photo, index) => (
+            <EventPhotoButton
+              key={photo.id}
+              photo={photo}
+              index={index}
+              onOpen={() => openPhoto(photo)}
             />
           ))}
         </div>
+
+        {hiddenPhotoCount > 0 && (
+          <div className="event-load-more">
+            <button
+              className="button secondary"
+              type="button"
+              onClick={() => setVisibleCount((count) => count + EVENT_GALLERY_BATCH_SIZE)}
+            >
+              Xem thêm {Math.min(EVENT_GALLERY_BATCH_SIZE, hiddenPhotoCount)} ảnh
+              <ArrowRight className="motion-cue" size={16} />
+            </button>
+          </div>
+        )}
       </div>
+
+      {activePhoto && createPortal((
+        <div className="event-lightbox" role="dialog" aria-modal="true" aria-label="Ảnh sự kiện" onClick={closeLightbox}>
+          <button className="event-lightbox-close" type="button" aria-label="Đóng ảnh" onClick={closeLightbox}>
+            <X size={22} />
+          </button>
+          <button
+            className="event-lightbox-nav is-prev"
+            type="button"
+            aria-label="Ảnh trước"
+            onClick={(event) => {
+              event.stopPropagation()
+              moveLightbox(-1)
+            }}
+          >
+            <ChevronLeft size={26} />
+          </button>
+          <figure className="event-lightbox-frame" onClick={(event) => event.stopPropagation()}>
+            <OptimizedImage
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              loading="eager"
+              width={activePhoto.width}
+              height={activePhoto.height}
+              sizes="96vw"
+            />
+            <figcaption>
+              <span>{activePhoto.groupLabel}</span>
+              <strong>{activePhotoIndex + 1} / {filteredPhotos.length}</strong>
+            </figcaption>
+          </figure>
+          <button
+            className="event-lightbox-nav is-next"
+            type="button"
+            aria-label="Ảnh tiếp theo"
+            onClick={(event) => {
+              event.stopPropagation()
+              moveLightbox(1)
+            }}
+          >
+            <ArrowRight size={26} />
+          </button>
+        </div>
+      ), document.body)}
     </section>
+  )
+}
+
+function EventPhotoButton({ photo, index, onOpen }) {
+  return (
+    <button
+      className="event-photo-button"
+      type="button"
+      aria-label={`Xem ${photo.groupLabel.toLowerCase()} ${index + 1}`}
+      style={{ '--photo-aspect': `${photo.width} / ${photo.height}` }}
+      onClick={onOpen}
+    >
+      <OptimizedImage
+        src={photo.src}
+        alt={photo.alt}
+        loading={index < 8 ? 'eager' : 'lazy'}
+        width={photo.width}
+        height={photo.height}
+        sizes="(max-width: 640px) 92vw, (max-width: 1100px) 44vw, 30vw"
+      />
+    </button>
   )
 }
 
@@ -1569,7 +1753,7 @@ function Header({
     ['Trang chủ', '/', 'home'],
     ['Bộ sưu tập', '/collection', 'collection'],
     ['Tư vấn', '/concierge', 'concierge'],
-    ['Phối món', '/matching', 'matching'],
+    ['EVENT', '/event', 'event'],
     ['Chăm sóc', '/care', 'care'],
     ['Câu chuyện', '/about', 'about'],
   ]
