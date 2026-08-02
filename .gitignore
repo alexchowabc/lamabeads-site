@@ -5,3 +5,4 @@ node_modules
 .DS_Store
 media_review/
 media_prepared/
+source_assets/

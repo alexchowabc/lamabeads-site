@@ -27,7 +27,7 @@ import {
   X,
 } from 'lucide-react'
 import { brand, contact } from './data/brand'
-import { eventFeaturedPhotoIds, eventGroups, eventHighlights, eventInfo, eventPhotos } from './data/eventPhotos'
+import { events, featuredEvent, getEventBySlug, getEventPath } from './data/events'
 import { featuredProduct, products } from './data/products'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
@@ -334,7 +334,8 @@ const getRoutePath = (route) => {
   if (route.name === 'home') return '/'
   if (route.name === 'collection') return getCategoryPath(route.category)
   if (route.name === 'concierge') return '/concierge'
-  if (route.name === 'event') return '/event'
+  if (route.name === 'events') return '/event'
+  if (route.name === 'event' && route.slug) return `/event/${route.slug}`
   if (route.name === 'care') return '/care'
   if (route.name === 'about') return '/about'
   if (route.name === 'contact') return '/contact'
@@ -342,7 +343,7 @@ const getRoutePath = (route) => {
   return '/404'
 }
 
-const getRouteSeo = (route, product) => {
+const getRouteSeo = (route, product, event = featuredEvent) => {
   if (route.name === 'collection') {
     const category = route.category
     return {
@@ -373,12 +374,21 @@ const getRouteSeo = (route, product) => {
     }
   }
 
-  if (route.name === 'event') {
+  if (route.name === 'events') {
     return {
-      title: `Sự kiện Hà Nội tháng 1/2026 | ${BRAND_NAME}`,
-      description: `Xem ${eventInfo.totalPhotos} khoảnh khắc thật từ sự kiện ${BRAND_NAME} tại Hà Nội tháng 1/2026: khách xem ngọc, thử dáng đeo và tư vấn trực tiếp.`,
-      image: eventPhotos[16]?.src || DEFAULT_SOCIAL_IMAGE,
-      imageAlt: `Sự kiện ${BRAND_NAME} tại Hà Nội tháng 1/2026`,
+      title: `Sự kiện | ${BRAND_NAME}`,
+      description: `Những buổi gặp riêng của ${BRAND_NAME}: ảnh thật, không khí sự kiện và khoảnh khắc khách thử trang sức ngọc trực tiếp.`,
+      image: event?.coverPhoto?.src || DEFAULT_SOCIAL_IMAGE,
+      imageAlt: `Sự kiện ${BRAND_NAME}`,
+    }
+  }
+
+  if (route.name === 'event' && event) {
+    return {
+      title: `${event.shortTitle || event.title} | ${BRAND_NAME}`,
+      description: `Xem ${event.totalPhotos} khoảnh khắc thật từ ${event.sourceLabel || event.title}: khách xem ngọc, thử dáng đeo và tư vấn trực tiếp.`,
+      image: event.coverPhoto?.src || event.previewPhotos?.[0]?.src || DEFAULT_SOCIAL_IMAGE,
+      imageAlt: event.coverPhoto?.alt || event.title,
     }
   }
 
@@ -445,7 +455,7 @@ const setOptionalMetaTag = (selector, attrName, attrValue, content) => {
   setMetaTag(selector, attrName, attrValue, content)
 }
 
-const updateStructuredData = (route, product, seo, canonicalHref) => {
+const updateStructuredData = (route, product, event, seo, canonicalHref) => {
   let script = document.head.querySelector('#cnp-structured-data')
   if (!script) {
     script = document.createElement('script')
@@ -504,14 +514,35 @@ const updateStructuredData = (route, product, seo, canonicalHref) => {
     })
   }
 
+  if (route.name === 'event' && event) {
+    graph.push({
+      '@type': 'Event',
+      '@id': `${canonicalHref}#event`,
+      name: event.title,
+      description: seo.description,
+      image: event.previewPhotos?.length
+        ? event.previewPhotos.map((photo) => toAbsoluteUrl(photo.src))
+        : [toAbsoluteUrl(event.coverPhoto?.src || seo.image)],
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      eventStatus: 'https://schema.org/EventScheduled',
+      location: {
+        '@type': 'Place',
+        name: event.location,
+        address: event.location,
+      },
+      organizer: { '@id': `${SITE_URL}/#organization` },
+      url: canonicalHref,
+    })
+  }
+
   script.textContent = JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': graph,
   })
 }
 
-const updateDocumentSeo = (route, product) => {
-  const seo = getRouteSeo(route, product)
+const updateDocumentSeo = (route, product, event) => {
+  const seo = getRouteSeo(route, product, event)
   const canonicalHref = `${SITE_URL}${getRoutePath(route)}`
   const imageHref = toAbsoluteUrl(seo.image)
   let canonical = document.head.querySelector('link[rel="canonical"]')
@@ -539,7 +570,7 @@ const updateDocumentSeo = (route, product) => {
   }
 
   canonical.setAttribute('href', canonicalHref)
-  updateStructuredData(route, product, seo, canonicalHref)
+  updateStructuredData(route, product, event, seo, canonicalHref)
 }
 
 const createProductMedia = (product) => [
@@ -634,7 +665,17 @@ function parseRoute(pathname = window.location.pathname) {
   }
 
   if (path === '/event' || path === '/matching') {
-    return { name: 'event' }
+    return { name: 'events' }
+  }
+
+  if (path.startsWith('/event/')) {
+    const [, eventSlug] = path.split('/').filter(Boolean)
+    return getEventBySlug(eventSlug) ? { name: 'event', slug: eventSlug } : { name: 'notfound' }
+  }
+
+  if (path.startsWith('/matching/')) {
+    const [, eventSlug] = path.split('/').filter(Boolean)
+    return getEventBySlug(eventSlug) ? { name: 'event', slug: eventSlug } : { name: 'notfound' }
   }
 
   if (path === '/care') {
@@ -905,6 +946,10 @@ function App() {
     setRoute(parseRoute(targetPath))
   }, [])
 
+  const openEvent = useCallback((event) => {
+    navigate(getEventPath(event))
+  }, [navigate])
+
   useEffect(() => {
     const onPopState = () => setRoute(parseRoute())
     window.addEventListener('popstate', onPopState)
@@ -979,12 +1024,15 @@ function App() {
     route.name === 'product' && route.id
       ? products.find((item) => item.id === route.id) || featuredProduct
       : featuredProduct
+  const selectedEvent = route.name === 'event'
+    ? getEventBySlug(route.slug) || featuredEvent
+    : featuredEvent
   const visibleProductKey = filteredProducts.map((product) => product.id).join('|')
   const matchedProducts = useMemo(() => getMatchedProducts(selectedProduct, 4), [selectedProduct])
 
   useEffect(() => {
-    updateDocumentSeo(route, selectedProduct)
-  }, [route, selectedProduct])
+    updateDocumentSeo(route, selectedProduct, selectedEvent)
+  }, [route, selectedProduct, selectedEvent])
 
   useEffect(() => {
     const root = pageRef.current
@@ -998,8 +1046,8 @@ function App() {
     })
   }, [])
 
-  useScrollReveal(pageRef, [route.name, visibleProductKey])
-  useScrollParallax(pageRef, [route.name])
+  useScrollReveal(pageRef, [route.name, route.slug, visibleProductKey])
+  useScrollParallax(pageRef, [route.name, route.slug])
 
   useEffect(() => {
     if (route.name !== 'collection' && searchOpen) {
@@ -1016,7 +1064,7 @@ function App() {
       top: 0,
       behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     })
-  }, [route.name, route.id])
+  }, [route.name, route.id, route.slug])
 
   useEffect(() => {
     if (prefersReducedMotion()) return
@@ -1051,7 +1099,7 @@ function App() {
         easing: 'outCubic',
       })
     }
-  }, [route.name, route.id])
+  }, [route.name, route.id, route.slug])
 
   useEffect(() => {
     const root = pageRef.current
@@ -1066,7 +1114,7 @@ function App() {
       easing: 'outCubic',
       delay: stagger(44),
     })
-  }, [route.name, route.id, visibleProductKey])
+  }, [route.name, route.id, route.slug, visibleProductKey])
 
   return (
     <>
@@ -1080,7 +1128,7 @@ function App() {
           setMenuOpen={setMenuOpen}
           onNavigate={navigate}
           showSearch={route.name === 'collection'}
-          currentRoute={route.name}
+          currentRoute={route.name === 'events' ? 'event' : route.name}
         />
         <div className="route-progress" aria-hidden="true" ref={routeProgressRef}>
           <span />
@@ -1116,8 +1164,10 @@ function App() {
             />
           ) : route.name === 'concierge' ? (
             <ConciergePage onNavigate={navigate} />
+          ) : route.name === 'events' ? (
+            <EventsPage events={events} onSelect={openEvent} />
           ) : route.name === 'event' ? (
-            <EventPage />
+            <EventPage event={selectedEvent} onBack={() => navigate('/event')} />
           ) : route.name === 'care' ? (
             <CarePage onNavigate={navigate} />
           ) : route.name === 'about' ? (
@@ -1286,28 +1336,133 @@ function ConciergePage({ onNavigate }) {
   )
 }
 
-function EventPage() {
+function EventsPage({ events: eventItems, onSelect }) {
+  const totalPhotos = useMemo(
+    () => eventItems.reduce((total, event) => total + (event.totalPhotos || 0), 0),
+    [eventItems],
+  )
+  const featured = eventItems[0]
+  const coverPhoto = featured?.coverPhoto || featured?.previewPhotos?.[0]
+
+  return (
+    <section className="luxury-page section events-index-page">
+      <div className="events-index-hero reveal-up">
+        <div className="events-index-copy">
+          <p className="section-kicker">EVENT</p>
+          <h1>Những buổi gặp riêng.</h1>
+          <p>
+            Không gian để khách chạm, thử và nhìn sắc ngọc dưới ánh sáng thật trước khi chọn món phù hợp.
+          </p>
+          <div className="event-stat-row" aria-label="Tóm tắt sự kiện">
+            {[
+              [MapPin, 'Không gian', `${eventItems.length} sự kiện`],
+              [Clock3, 'Ghi lại', 'Ảnh thật'],
+              [Images, 'Thư viện', `${totalPhotos} ảnh`],
+            ].map(([Icon, label, value]) => (
+              <span key={label}>
+                <Icon size={18} />
+                <small>{label}</small>
+                <strong>{value}</strong>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {featured && coverPhoto && (
+          <button
+            className="events-feature-card parallax-layer"
+            type="button"
+            aria-label={`Xem ${featured.shortTitle || featured.title}`}
+            onClick={() => onSelect(featured)}
+          >
+            <OptimizedImage
+              src={coverPhoto.src}
+              alt={coverPhoto.alt}
+              loading="eager"
+              fetchPriority="high"
+              width={coverPhoto.width}
+              height={coverPhoto.height}
+              sizes="(max-width: 860px) 92vw, 44vw"
+            />
+            <span>
+              <small>{featured.sourceLabel}</small>
+              <strong>{featured.shortTitle || featured.title}</strong>
+              <ArrowRight className="motion-cue" size={18} />
+            </span>
+          </button>
+        )}
+      </div>
+
+      <div className="events-list-section reveal-up">
+        <div className="events-list-heading">
+          <p className="section-kicker">Đã tổ chức</p>
+          <h2>Lưu lại từng lần gặp.</h2>
+        </div>
+        <div className="events-list reveal-stagger">
+          {eventItems.map((event, index) => {
+            const photo = event.coverPhoto || event.previewPhotos?.[0]
+
+            return (
+              <button
+                className="event-list-card"
+                type="button"
+                key={event.slug}
+                onClick={() => onSelect(event)}
+              >
+                <span className="event-list-number">{String(index + 1).padStart(2, '0')}</span>
+                {photo && (
+                  <span className="event-list-media" aria-hidden="true">
+                    <OptimizedImage
+                      src={photo.src}
+                      alt=""
+                      loading="lazy"
+                      width={photo.width}
+                      height={photo.height}
+                      sizes="(max-width: 640px) 34vw, 190px"
+                    />
+                  </span>
+                )}
+                <span className="event-list-copy">
+                  <small>{event.sourceLabel}</small>
+                  <strong>{event.indexTitle || event.shortTitle || event.title}</strong>
+                  <p>{event.indexLead || event.description}</p>
+                  <em>{event.totalPhotos} ảnh</em>
+                </span>
+                <ArrowRight className="motion-cue" size={18} />
+              </button>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function EventPage({ event, onBack }) {
   const eventRef = useRef(null)
   const [activeGroup, setActiveGroup] = useState('all')
   const [visibleCount, setVisibleCount] = useState(EVENT_GALLERY_BATCH_SIZE)
   const [activePhotoIndex, setActivePhotoIndex] = useState(null)
+  const eventPhotos = event?.photos || []
+  const eventGroups = event?.groups || []
+  const eventHighlights = event?.highlights || []
   const featuredPhotos = useMemo(() => (
-    eventFeaturedPhotoIds
+    (event?.featuredPhotoIds || [])
       .map((id) => eventPhotos.find((photo) => photo.id === id))
       .filter(Boolean)
-  ), [])
+  ), [event?.featuredPhotoIds, eventPhotos])
   const filteredPhotos = useMemo(() => (
     activeGroup === 'all'
       ? eventPhotos
       : eventPhotos.filter((photo) => photo.group === activeGroup)
-  ), [activeGroup])
+  ), [activeGroup, eventPhotos])
   const visiblePhotos = filteredPhotos.slice(0, visibleCount)
   const activePhoto = activePhotoIndex === null ? null : filteredPhotos[activePhotoIndex]
   const hiddenPhotoCount = Math.max(0, filteredPhotos.length - visiblePhotos.length)
   const stats = [
-    [MapPin, 'Địa điểm', eventInfo.location],
-    [Clock3, 'Thời gian', eventInfo.date],
-    [Images, 'Khoảnh khắc', `${eventInfo.totalPhotos} ảnh`],
+    [MapPin, 'Địa điểm', event?.location || ''],
+    [Clock3, 'Thời gian', event?.date || ''],
+    [Images, 'Khoảnh khắc', `${event?.totalPhotos || eventPhotos.length} ảnh`],
   ]
 
   const openPhoto = useCallback((photo) => {
@@ -1330,6 +1485,12 @@ function EventPage() {
     setVisibleCount(EVENT_GALLERY_BATCH_SIZE)
     setActivePhotoIndex(null)
   }, [activeGroup])
+
+  useEffect(() => {
+    setActiveGroup('all')
+    setVisibleCount(EVENT_GALLERY_BATCH_SIZE)
+    setActivePhotoIndex(null)
+  }, [event?.slug])
 
   useEffect(() => {
     const root = eventRef.current
@@ -1369,13 +1530,15 @@ function EventPage() {
 
   return (
     <section className="luxury-page section event-page" ref={eventRef}>
+      <button className="event-back-link text-link reveal-up" type="button" onClick={onBack}>
+        <ChevronLeft size={16} />
+        Tất cả sự kiện
+      </button>
       <div className="event-hero reveal-up">
         <div className="event-hero-copy">
-          <p className="section-kicker">{eventInfo.eyebrow}</p>
-          <h1>Gặp ngọc tại Hà Nội.</h1>
-          <p>
-            Một buổi gặp riêng vào tháng 1/2026, nơi khách có thể chạm, thử và nhìn sắc ngọc dưới ánh sáng thật.
-          </p>
+          <p className="section-kicker">{event?.eyebrow || 'EVENT'}</p>
+          <h1>{event?.detailTitle || event?.title}</h1>
+          <p>{event?.detailLead || event?.description}</p>
           <div className="event-stat-row" aria-label="Thông tin sự kiện">
             {stats.map(([Icon, label, value]) => (
               <span key={label}>
@@ -1417,11 +1580,9 @@ function EventPage() {
         <div className="event-gallery-heading reveal-up">
           <div>
             <p className="section-kicker">Thư viện sự kiện</p>
-            <h2>{eventInfo.totalPhotos} khoảnh khắc thật.</h2>
+            <h2>{event?.galleryTitle || `${eventPhotos.length} khoảnh khắc thật.`}</h2>
           </div>
-          <p>
-            Ảnh được chia theo góc chụp để khách xem nhanh không khí, chi tiết sản phẩm và những khoảnh khắc tại buổi gặp.
-          </p>
+          <p>{event?.galleryDescription}</p>
         </div>
 
         <div className="event-gallery-controls reveal-up" aria-label="Lọc ảnh sự kiện">

@@ -4,11 +4,28 @@ import re
 from PIL import Image, ImageOps
 
 
-SOURCE_ROOT = Path(
-    "/Users/alexzhou/Desktop/WS_NGOC_T1_2026_HA_NOI/WS NGỌC - T1.2026 - HÀ NỘI"
-)
-OUTPUT_ROOT = Path("public/assets/events/hanoi-jan-2026")
-DATA_FILE = Path("src/data/eventPhotos.js")
+EVENT_SLUG = "hanoi-jan-2026"
+EVENT_EXPORT_NAME = "hanoiJan2026Event"
+SOURCE_ROOT = Path(f"source_assets/events/{EVENT_SLUG}/source")
+OUTPUT_ROOT = Path(f"public/assets/events/{EVENT_SLUG}")
+DATA_FILE = Path("src/data/events/hanoiJan2026.js")
+
+EVENT_META = {
+    "title": "Sự kiện Hà Nội, tháng 1/2026",
+    "short_title": "Gặp ngọc tại Hà Nội",
+    "detail_title": "Gặp ngọc tại Hà Nội.",
+    "index_title": "Buổi gặp ngọc tại Hà Nội",
+    "eyebrow": "EVENT",
+    "location": "Hà Nội",
+    "date": "Tháng 1/2026",
+    "month": "Tháng 1/2026",
+    "description": "Những khoảnh khắc khách chạm, thử và ngắm sắc ngọc trong buổi gặp riêng tại Hà Nội.",
+    "detail_lead": "Một buổi gặp riêng vào tháng 1/2026, nơi khách có thể chạm, thử và nhìn sắc ngọc dưới ánh sáng thật.",
+    "index_lead": "Không gian riêng để khách xem ngọc thật, thử dáng đeo và trao đổi trực tiếp trước khi chọn.",
+    "gallery_description": "Ảnh được chia theo góc chụp để khách xem nhanh không khí, chi tiết sản phẩm và những khoảnh khắc tại buổi gặp.",
+    "source_label": "Hà Nội · Tháng 1/2026",
+    "cover_photo_id": "hanoi-wide-017",
+}
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
 
@@ -78,12 +95,12 @@ def js_string(value):
 def write_data_file(photos, featured_ids):
     lines = [
         "export const eventInfo = {",
-        "  title: 'Sự kiện Hà Nội, tháng 1/2026',",
-        "  eyebrow: 'EVENT',",
-        "  location: 'Hà Nội',",
-        "  date: 'Tháng 1/2026',",
+        f"  title: {js_string(EVENT_META['title'])},",
+        f"  eyebrow: {js_string(EVENT_META['eyebrow'])},",
+        f"  location: {js_string(EVENT_META['location'])},",
+        f"  date: {js_string(EVENT_META['date'])},",
         f"  totalPhotos: {len(photos)},",
-        "  description: 'Những khoảnh khắc khách chạm, thử và ngắm sắc ngọc trong buổi gặp riêng tại Hà Nội.',",
+        f"  description: {js_string(EVENT_META['description'])},",
         "}",
         "",
         "export const eventGroups = [",
@@ -121,6 +138,41 @@ def write_data_file(photos, featured_ids):
         )
 
     lines.append("]")
+    lines.extend(
+        [
+            "",
+            "const findPhoto = (photoId) => eventPhotos.find((photo) => photo.id === photoId)",
+            "",
+            f"export const {EVENT_EXPORT_NAME} = {{",
+            f"  slug: {js_string(EVENT_SLUG)},",
+            "  title: eventInfo.title,",
+            f"  shortTitle: {js_string(EVENT_META['short_title'])},",
+            f"  detailTitle: {js_string(EVENT_META['detail_title'])},",
+            f"  indexTitle: {js_string(EVENT_META['index_title'])},",
+            "  eyebrow: eventInfo.eyebrow,",
+            "  location: eventInfo.location,",
+            "  date: eventInfo.date,",
+            f"  month: {js_string(EVENT_META['month'])},",
+            "  totalPhotos: eventInfo.totalPhotos,",
+            "  description: eventInfo.description,",
+            f"  detailLead: {js_string(EVENT_META['detail_lead'])},",
+            f"  indexLead: {js_string(EVENT_META['index_lead'])},",
+            "  galleryTitle: `${eventInfo.totalPhotos} khoảnh khắc thật.`,",
+            f"  galleryDescription: {js_string(EVENT_META['gallery_description'])},",
+            f"  sourceLabel: {js_string(EVENT_META['source_label'])},",
+            "  groups: eventGroups,",
+            "  highlights: eventHighlights,",
+            "  featuredPhotoIds: eventFeaturedPhotoIds,",
+            "  photos: eventPhotos,",
+            f"  coverPhotoId: {js_string(EVENT_META['cover_photo_id'])},",
+            f"  coverPhoto: findPhoto({js_string(EVENT_META['cover_photo_id'])}) || eventPhotos[0],",
+            "  previewPhotos: eventFeaturedPhotoIds.map(findPhoto).filter(Boolean),",
+            "}",
+            "",
+            f"export default {EVENT_EXPORT_NAME}",
+        ]
+    )
+    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     DATA_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -151,7 +203,7 @@ def main():
             photos.append(
                 {
                     "id": photo_id,
-                    "src": f"/assets/events/hanoi-jan-2026/{asset_name}",
+                    "src": f"/assets/events/{EVENT_SLUG}/{asset_name}",
                     "width": width,
                     "height": height,
                     "group": group["id"],

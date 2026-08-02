@@ -2,6 +2,7 @@ import { copyFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { events } from '../src/data/events.js'
 import { products } from '../src/data/products.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -34,7 +35,8 @@ const categoryRoutes = Array.from(new Set(products.map((product) => product.cate
   .map((category) => `collection/${slugifyVietnamese(category)}`)
 
 const productRoutes = products.map((product) => `product/${product.id}`)
-const routes = Array.from(new Set([...baseRoutes, ...categoryRoutes, ...productRoutes]))
+const eventRoutes = events.map((event) => `event/${event.slug}`)
+const routes = Array.from(new Set([...baseRoutes, ...eventRoutes, ...categoryRoutes, ...productRoutes]))
 
 copyFileSync(indexFile, join(dist, '404.html'))
 

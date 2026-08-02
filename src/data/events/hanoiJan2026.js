@@ -1963,3 +1963,33 @@ export const eventPhotos = [
     alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc IMG_3223.jpg',
   },
 ]
+
+const findPhoto = (photoId) => eventPhotos.find((photo) => photo.id === photoId)
+
+export const hanoiJan2026Event = {
+  slug: 'hanoi-jan-2026',
+  title: eventInfo.title,
+  shortTitle: 'Gặp ngọc tại Hà Nội',
+  detailTitle: 'Gặp ngọc tại Hà Nội.',
+  indexTitle: 'Buổi gặp ngọc tại Hà Nội',
+  eyebrow: eventInfo.eyebrow,
+  location: eventInfo.location,
+  date: eventInfo.date,
+  month: 'Tháng 1/2026',
+  totalPhotos: eventInfo.totalPhotos,
+  description: eventInfo.description,
+  detailLead: 'Một buổi gặp riêng vào tháng 1/2026, nơi khách có thể chạm, thử và nhìn sắc ngọc dưới ánh sáng thật.',
+  indexLead: 'Không gian riêng để khách xem ngọc thật, thử dáng đeo và trao đổi trực tiếp trước khi chọn.',
+  galleryTitle: `${eventInfo.totalPhotos} khoảnh khắc thật.`,
+  galleryDescription: 'Ảnh được chia theo góc chụp để khách xem nhanh không khí, chi tiết sản phẩm và những khoảnh khắc tại buổi gặp.',
+  sourceLabel: 'Hà Nội · Tháng 1/2026',
+  groups: eventGroups,
+  highlights: eventHighlights,
+  featuredPhotoIds: eventFeaturedPhotoIds,
+  photos: eventPhotos,
+  coverPhotoId: 'hanoi-wide-017',
+  coverPhoto: findPhoto('hanoi-wide-017') || eventPhotos[0],
+  previewPhotos: eventFeaturedPhotoIds.map(findPhoto).filter(Boolean),
+}
+
+export default hanoiJan2026Event
