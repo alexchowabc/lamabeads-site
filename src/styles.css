@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Serif+Display:wdth,wght@87.5,400;87.5,500;87.5,600;100,400;100,500;100,600&display=swap');
 
 :root {
   --canvas: #ffffff;
@@ -16,8 +16,8 @@
   --line: #eee4f7;
   --line-strong: #d8c5ea;
   --stone: #fbf7ff;
-  --display: 'Cormorant', Georgia, serif;
-  --sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display: 'Noto Serif Display', Georgia, serif;
+  --sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --shadow: 0 18px 42px rgba(58, 38, 91, 0.08);
   --shadow-depth: 0 34px 86px rgba(58, 38, 91, 0.16);
   --shadow-subtle: 0 14px 36px rgba(58, 38, 91, 0.1);
@@ -29,6 +29,7 @@
   background: var(--canvas);
   font-family: var(--sans);
   font-synthesis: none;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
 }
 
@@ -191,7 +192,7 @@ main {
   font-family: var(--display);
   font-size: clamp(1.45rem, 2.1vw, 1.95rem);
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--lavender-ink);
@@ -222,7 +223,7 @@ main {
   padding-inline: 0.12rem;
   font-size: 0.92rem;
   color: var(--body);
-  letter-spacing: 0.05em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -387,7 +388,7 @@ main {
   font-size: 0.96rem;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
@@ -431,7 +432,7 @@ main {
   justify-content: space-between;
   border-radius: 4px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
 }
 
 .section-heading {
@@ -459,7 +460,7 @@ main {
   color: var(--lavender-deep);
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.34em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -504,10 +505,10 @@ main {
 .depth-copy h2 {
   margin: 0 0 1rem;
   font-family: var(--display);
-  max-width: 9.5ch;
-  font-size: clamp(4rem, 8.1vw, 8.4rem);
+  max-width: 10.8ch;
+  font-size: clamp(3.4rem, 6.2vw, 6.4rem);
   font-weight: 500;
-  line-height: 0.9;
+  line-height: 0.98;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -628,7 +629,7 @@ main {
   color: var(--lavender-deep);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -672,9 +673,9 @@ main {
   max-width: 420px;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.1rem, 4vw, 4.4rem);
+  font-size: clamp(2.1rem, 3.4vw, 3.8rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.04;
 }
 
 .signature-rail {
@@ -723,8 +724,8 @@ main {
 
 .signature-card.is-large strong {
   font-family: var(--display);
-  font-size: clamp(1.6rem, 2.6vw, 2.7rem);
-  line-height: 1.02;
+  font-size: clamp(1.45rem, 2.2vw, 2.25rem);
+  line-height: 1.08;
 }
 
 .luxury-page {
@@ -742,12 +743,13 @@ main {
 }
 
 .luxury-page-hero h1 {
-  max-width: 11.2ch;
+  max-width: 12ch;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(3.1rem, 6.9vw, 7.1rem);
+  font-size: clamp(2.9rem, 5.6vw, 5.8rem);
   font-weight: 500;
-  line-height: 0.9;
+  line-height: 1;
+  text-wrap: balance;
 }
 
 .luxury-page-hero p {
@@ -790,7 +792,7 @@ main {
   color: var(--lavender-deep);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -899,9 +901,10 @@ main {
 .concierge-media-row h2 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.4rem, 5vw, 5rem);
+  font-size: clamp(2.2rem, 4.2vw, 4.2rem);
   font-weight: 500;
-  line-height: 0.92;
+  line-height: 1;
+  text-wrap: balance;
 }
 
 .concierge-media-row p {
@@ -1061,13 +1064,14 @@ main {
   margin: 0;
   font-family: var(--display);
   font-weight: 500;
-  line-height: 0.9;
+  line-height: 1;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .event-hero-copy h1 {
-  max-width: 8.5ch;
-  font-size: clamp(3.2rem, 7vw, 7.4rem);
+  max-width: 11.8ch;
+  font-size: clamp(3rem, 5.4vw, 5.8rem);
 }
 
 .event-hero-copy > p {
@@ -1105,16 +1109,16 @@ main {
   color: var(--muted);
   font-size: 0.66rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .event-stat-row strong {
   color: var(--ink);
-  font-family: var(--display);
-  font-size: clamp(1.18rem, 2vw, 1.65rem);
-  font-weight: 500;
-  line-height: 1.05;
+  font-family: var(--sans);
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .event-hero-gallery {
@@ -1226,8 +1230,8 @@ main {
 }
 
 .event-gallery-heading h2 {
-  max-width: 9.5ch;
-  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  max-width: 11ch;
+  font-size: clamp(2.35rem, 4.2vw, 4.6rem);
 }
 
 .event-gallery-heading p {
@@ -1247,7 +1251,7 @@ main {
   color: var(--muted);
   font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -1465,7 +1469,7 @@ main {
 .collection-summary small {
   color: var(--muted);
   font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -1512,7 +1516,7 @@ main {
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -1596,9 +1600,10 @@ main {
   max-width: 720px;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-size: clamp(1.95rem, 3.4vw, 3.2rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 .category-guide p:not(.section-kicker) {
@@ -1686,9 +1691,10 @@ main {
 .collection-feature-copy strong {
   display: block;
   font-family: var(--display);
-  font-size: clamp(2.35rem, 4vw, 4.7rem);
+  font-size: clamp(2.15rem, 3.5vw, 4rem);
   font-weight: 500;
-  line-height: 0.95;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .collection-feature-copy span {
@@ -1704,7 +1710,7 @@ main {
   color: var(--muted);
   font-size: 0.82rem;
   font-style: normal;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -1737,7 +1743,7 @@ main {
 .category-section-heading span {
   color: var(--muted);
   font-size: 0.76rem;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -1790,9 +1796,10 @@ main {
 .detail-copy h2 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.35rem, 4.1vw, 4.6rem);
+  font-size: clamp(2.15rem, 3.6vw, 4rem);
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.06;
+  text-wrap: balance;
 }
 
 .text-link {
@@ -1825,7 +1832,7 @@ main {
   color: var(--body);
   font-size: 0.77rem;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0;
 }
 
 .product-grid {
@@ -1999,7 +2006,7 @@ main {
   color: var(--lavender-deep);
   font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -2052,7 +2059,7 @@ main {
   color: var(--ink);
   font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
   transform: translateZ(18px);
 }
@@ -2263,8 +2270,9 @@ main {
 
 .detail-copy h1,
 .detail-copy h2 {
-  max-width: 8.5ch;
-  font-size: clamp(3rem, 4.7vw, 5.7rem);
+  max-width: 11ch;
+  font-size: clamp(2.7rem, 4vw, 5rem);
+  line-height: 1.02;
 }
 
 .detail-intro {
@@ -2305,7 +2313,7 @@ main {
   color: var(--muted);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -2389,7 +2397,7 @@ main {
   color: var(--ink);
   font-size: 0.86rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -2445,10 +2453,11 @@ main {
 
 .detail-assurance-heading h2 {
   max-width: 11ch;
-  font-size: clamp(2rem, 3vw, 3.25rem);
   font-family: var(--display);
+  font-size: clamp(1.9rem, 2.8vw, 3rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .detail-assurance-grid {
@@ -2808,9 +2817,10 @@ main {
   max-width: 10ch;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2rem, 3.6vw, 4rem);
+  font-size: clamp(1.95rem, 3vw, 3.4rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .assurance-process-steps {
@@ -2957,7 +2967,7 @@ main {
   color: var(--lavender-deep);
   font-size: 0.8rem;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0;
 }
 
 .contact-page {
@@ -2977,9 +2987,10 @@ main {
 .contact-hero h2 {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.55rem, 5vw, 5.4rem);
+  font-size: clamp(2.35rem, 4vw, 4.4rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .contact-hero p:not(.section-kicker) {
@@ -3085,7 +3096,7 @@ main {
   border: 1px solid var(--lavender-deep);
   color: var(--lavender-deep);
   font-size: 0.78rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
 }
 
 .conversion-strip {
@@ -3140,7 +3151,7 @@ main {
   font-family: var(--display);
   color: var(--ink);
   font-size: 1.4rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -3263,7 +3274,7 @@ main {
     max-width: 100%;
     overflow: hidden;
     font-size: 1.18rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0;
   }
 
   .brand-image-link {
@@ -3327,10 +3338,10 @@ main {
 
   .depth-copy h1,
   .depth-copy h2 {
-    max-width: 8.4ch;
+    max-width: 10.6ch;
     margin-bottom: 0.75rem;
-    font-size: 3.45rem;
-    line-height: 0.92;
+    font-size: 3.05rem;
+    line-height: 1;
   }
 
   .depth-copy p:not(.section-kicker) {
@@ -3374,7 +3385,7 @@ main {
   }
 
   .home-signature-heading h2 {
-    font-size: clamp(2rem, 9vw, 3rem);
+    font-size: clamp(2rem, 8vw, 2.75rem);
   }
 
   .signature-rail {
@@ -3407,8 +3418,8 @@ main {
   }
 
   .luxury-page-hero h1 {
-    max-width: 9ch;
-    font-size: clamp(2.6rem, 12vw, 4.2rem);
+    max-width: 11ch;
+    font-size: clamp(2.45rem, 10vw, 3.6rem);
   }
 
   .luxury-page-hero p {
@@ -3424,8 +3435,8 @@ main {
   }
 
   .event-hero-copy h1 {
-    max-width: 10ch;
-    font-size: clamp(2.8rem, 14vw, 4.6rem);
+    max-width: 11.5ch;
+    font-size: clamp(2.55rem, 11vw, 3.75rem);
   }
 
   .event-stat-row {
@@ -3491,8 +3502,8 @@ main {
   }
 
   .event-gallery-heading h2 {
-    max-width: 10ch;
-    font-size: clamp(2.2rem, 11vw, 3.8rem);
+    max-width: 12ch;
+    font-size: clamp(2.05rem, 9vw, 3.2rem);
   }
 
   .consult-panel {
@@ -3650,7 +3661,8 @@ main {
 
   .detail-copy h1,
   .detail-copy h2 {
-    font-size: clamp(2.7rem, 13vw, 4rem);
+    font-size: clamp(2.35rem, 10vw, 3.35rem);
+    line-height: 1.04;
   }
 
   .spec-row {
@@ -3712,7 +3724,7 @@ main {
 @media (max-width: 520px) {
   .brand {
     font-size: 1.03rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0;
   }
 
   .brand-image-link {
@@ -3844,7 +3856,7 @@ main {
 
   .button.wide {
     border-radius: 999px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
     text-transform: none;
   }
 
@@ -3876,7 +3888,7 @@ main {
 @media (max-width: 360px) {
   .brand {
     font-size: 0.94rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0;
   }
 
   .brand-image-link {

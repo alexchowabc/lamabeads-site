@@ -1,7 +1,7 @@
 const cleanUrl = (value) => String(value || '').replace(/\/+$/, '')
 
 export const brand = {
-  name: import.meta.env.VITE_BRAND_NAME || 'Chau Ngoc Phuc',
+  name: import.meta.env.VITE_BRAND_NAME || 'Châu Ngọc Phúc',
   siteUrl: cleanUrl(import.meta.env.VITE_SITE_URL || 'https://chaungocphuc.com'),
   locale: 'vi_VN',
   language: 'vi-VN',
