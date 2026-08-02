@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\"",
+    "build": "vite build && node tools/build_static_routes.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "prepare:jades": "python3 tools/prepare_jades_media.py"
   },
