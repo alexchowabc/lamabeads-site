@@ -3,7 +3,7 @@ export const eventInfo = {
   eyebrow: 'EVENT',
   location: 'Hà Nội',
   date: 'Tháng 1/2026',
-  totalPhotos: 254,
+  totalPhotos: 215,
   description: 'Những khoảnh khắc khách chạm, thử và ngắm sắc ngọc trong buổi gặp riêng tại Hà Nội.',
 }
 
@@ -34,7 +34,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 1.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 5.png',
   },
   {
     id: 'hanoi-wide-002',
@@ -43,7 +43,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 2.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 6.png',
   },
   {
     id: 'hanoi-wide-003',
@@ -52,7 +52,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 3.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 7.png',
   },
   {
     id: 'hanoi-wide-004',
@@ -61,7 +61,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 4.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 8.png',
   },
   {
     id: 'hanoi-wide-005',
@@ -70,7 +70,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 5.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 9.png',
   },
   {
     id: 'hanoi-wide-006',
@@ -79,7 +79,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 6.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 10.png',
   },
   {
     id: 'hanoi-wide-007',
@@ -88,7 +88,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 7.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 11.png',
   },
   {
     id: 'hanoi-wide-008',
@@ -97,7 +97,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 8.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 12.png',
   },
   {
     id: 'hanoi-wide-009',
@@ -106,7 +106,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 9.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 13.png',
   },
   {
     id: 'hanoi-wide-010',
@@ -115,7 +115,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 10.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 14.png',
   },
   {
     id: 'hanoi-wide-011',
@@ -124,7 +124,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 11.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 16.png',
   },
   {
     id: 'hanoi-wide-012',
@@ -133,7 +133,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 12.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 17.png',
   },
   {
     id: 'hanoi-wide-013',
@@ -142,7 +142,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 13.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 18.png',
   },
   {
     id: 'hanoi-wide-014',
@@ -151,7 +151,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 14.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 19.png',
   },
   {
     id: 'hanoi-wide-015',
@@ -160,7 +160,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 15.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 21.png',
   },
   {
     id: 'hanoi-wide-016',
@@ -169,7 +169,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 16.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 22.png',
   },
   {
     id: 'hanoi-wide-017',
@@ -178,7 +178,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 17.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 25.png',
   },
   {
     id: 'hanoi-wide-018',
@@ -187,7 +187,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 18.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 27.png',
   },
   {
     id: 'hanoi-wide-019',
@@ -196,7 +196,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 19.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 28.png',
   },
   {
     id: 'hanoi-wide-020',
@@ -205,7 +205,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 20.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 29.png',
   },
   {
     id: 'hanoi-wide-021',
@@ -214,7 +214,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 21.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 30.png',
   },
   {
     id: 'hanoi-wide-022',
@@ -223,7 +223,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 22.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 31.png',
   },
   {
     id: 'hanoi-wide-023',
@@ -232,7 +232,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 23.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 32.png',
   },
   {
     id: 'hanoi-wide-024',
@@ -241,7 +241,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 24.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 33.png',
   },
   {
     id: 'hanoi-wide-025',
@@ -250,7 +250,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 25.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 34.png',
   },
   {
     id: 'hanoi-wide-026',
@@ -259,7 +259,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 26.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 35.png',
   },
   {
     id: 'hanoi-wide-027',
@@ -268,7 +268,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 27.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 36.png',
   },
   {
     id: 'hanoi-wide-028',
@@ -277,7 +277,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 28.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 37.png',
   },
   {
     id: 'hanoi-wide-029',
@@ -286,7 +286,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 29.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 38.png',
   },
   {
     id: 'hanoi-wide-030',
@@ -295,7 +295,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 30.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 39.png',
   },
   {
     id: 'hanoi-wide-031',
@@ -304,7 +304,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 31.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 40.png',
   },
   {
     id: 'hanoi-wide-032',
@@ -313,7 +313,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 32.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 41.png',
   },
   {
     id: 'hanoi-wide-033',
@@ -322,7 +322,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 33.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 43.png',
   },
   {
     id: 'hanoi-wide-034',
@@ -331,7 +331,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 34.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 45.png',
   },
   {
     id: 'hanoi-wide-035',
@@ -340,7 +340,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 35.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 46.png',
   },
   {
     id: 'hanoi-wide-036',
@@ -349,7 +349,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 36.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 47.png',
   },
   {
     id: 'hanoi-wide-037',
@@ -358,7 +358,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 37.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 48.png',
   },
   {
     id: 'hanoi-wide-038',
@@ -367,7 +367,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 38.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 49.png',
   },
   {
     id: 'hanoi-wide-039',
@@ -376,7 +376,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 39.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 50.png',
   },
   {
     id: 'hanoi-wide-040',
@@ -385,7 +385,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 40.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 51.png',
   },
   {
     id: 'hanoi-wide-041',
@@ -394,7 +394,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 41.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 52.png',
   },
   {
     id: 'hanoi-wide-042',
@@ -403,7 +403,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 42.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 53.png',
   },
   {
     id: 'hanoi-wide-043',
@@ -412,7 +412,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 43.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 54.png',
   },
   {
     id: 'hanoi-wide-044',
@@ -421,7 +421,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 44.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 55.png',
   },
   {
     id: 'hanoi-wide-045',
@@ -430,7 +430,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 45.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 56.png',
   },
   {
     id: 'hanoi-wide-046',
@@ -439,7 +439,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 46.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 57.png',
   },
   {
     id: 'hanoi-wide-047',
@@ -448,7 +448,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 47.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 58.png',
   },
   {
     id: 'hanoi-wide-048',
@@ -457,7 +457,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 48.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 59.png',
   },
   {
     id: 'hanoi-wide-049',
@@ -466,7 +466,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 49.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 60.png',
   },
   {
     id: 'hanoi-wide-050',
@@ -475,7 +475,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 50.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 61.png',
   },
   {
     id: 'hanoi-wide-051',
@@ -484,7 +484,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 51.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 62.png',
   },
   {
     id: 'hanoi-wide-052',
@@ -493,7 +493,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 52.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 63.png',
   },
   {
     id: 'hanoi-wide-053',
@@ -502,7 +502,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 53.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 64.png',
   },
   {
     id: 'hanoi-wide-054',
@@ -511,7 +511,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 54.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 65.png',
   },
   {
     id: 'hanoi-wide-055',
@@ -520,7 +520,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 55.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 66.png',
   },
   {
     id: 'hanoi-wide-056',
@@ -529,7 +529,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 56.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 67.png',
   },
   {
     id: 'hanoi-wide-057',
@@ -538,7 +538,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 57.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 68.png',
   },
   {
     id: 'hanoi-wide-058',
@@ -547,7 +547,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 58.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 69.png',
   },
   {
     id: 'hanoi-wide-059',
@@ -556,7 +556,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 59.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 70.png',
   },
   {
     id: 'hanoi-wide-060',
@@ -565,7 +565,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 60.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 71.png',
   },
   {
     id: 'hanoi-wide-061',
@@ -574,7 +574,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 61.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 72.png',
   },
   {
     id: 'hanoi-wide-062',
@@ -583,7 +583,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 62.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 73.png',
   },
   {
     id: 'hanoi-wide-063',
@@ -592,7 +592,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 63.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 74.png',
   },
   {
     id: 'hanoi-wide-064',
@@ -601,7 +601,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 64.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 75.png',
   },
   {
     id: 'hanoi-wide-065',
@@ -610,7 +610,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 65.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 76.png',
   },
   {
     id: 'hanoi-wide-066',
@@ -619,7 +619,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 66.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 77.png',
   },
   {
     id: 'hanoi-wide-067',
@@ -628,7 +628,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 67.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 78.png',
   },
   {
     id: 'hanoi-wide-068',
@@ -637,7 +637,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 68.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 79.png',
   },
   {
     id: 'hanoi-wide-069',
@@ -646,7 +646,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 69.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 80.png',
   },
   {
     id: 'hanoi-wide-070',
@@ -655,7 +655,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 70.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 81.png',
   },
   {
     id: 'hanoi-wide-071',
@@ -664,7 +664,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 71.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 82.png',
   },
   {
     id: 'hanoi-wide-072',
@@ -673,7 +673,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 72.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 83.png',
   },
   {
     id: 'hanoi-wide-073',
@@ -682,7 +682,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 73.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 84.png',
   },
   {
     id: 'hanoi-wide-074',
@@ -691,7 +691,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 74.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 85.png',
   },
   {
     id: 'hanoi-wide-075',
@@ -700,7 +700,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 75.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 86.png',
   },
   {
     id: 'hanoi-wide-076',
@@ -709,7 +709,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 76.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 87.png',
   },
   {
     id: 'hanoi-wide-077',
@@ -718,7 +718,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 77.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 88.png',
   },
   {
     id: 'hanoi-wide-078',
@@ -727,7 +727,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 78.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 89.png',
   },
   {
     id: 'hanoi-wide-079',
@@ -736,7 +736,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 79.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 90.png',
   },
   {
     id: 'hanoi-wide-080',
@@ -745,7 +745,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 80.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 91.png',
   },
   {
     id: 'hanoi-wide-081',
@@ -754,7 +754,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 81.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 92.png',
   },
   {
     id: 'hanoi-wide-082',
@@ -763,7 +763,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 82.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 98.png',
   },
   {
     id: 'hanoi-wide-083',
@@ -772,7 +772,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 83.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 99.png',
   },
   {
     id: 'hanoi-wide-084',
@@ -781,7 +781,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 84.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 102.png',
   },
   {
     id: 'hanoi-wide-085',
@@ -790,7 +790,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 85.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 103.png',
   },
   {
     id: 'hanoi-wide-086',
@@ -799,7 +799,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 86.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 104.png',
   },
   {
     id: 'hanoi-wide-087',
@@ -808,7 +808,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 87.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 105.png',
   },
   {
     id: 'hanoi-wide-088',
@@ -817,7 +817,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 88.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 106.png',
   },
   {
     id: 'hanoi-wide-089',
@@ -826,7 +826,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 89.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 107.png',
   },
   {
     id: 'hanoi-wide-090',
@@ -835,7 +835,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 90.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 108.png',
   },
   {
     id: 'hanoi-wide-091',
@@ -844,7 +844,7 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 91.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 109.png',
   },
   {
     id: 'hanoi-wide-092',
@@ -853,173 +853,11 @@ export const eventPhotos = [
     height: 788,
     group: 'wide',
     groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 92.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 110.png',
   },
   {
     id: 'hanoi-wide-093',
     src: '/assets/events/hanoi-jan-2026/event-wide-093.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 93.png',
-  },
-  {
-    id: 'hanoi-wide-094',
-    src: '/assets/events/hanoi-jan-2026/event-wide-094.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 94.png',
-  },
-  {
-    id: 'hanoi-wide-095',
-    src: '/assets/events/hanoi-jan-2026/event-wide-095.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 95.png',
-  },
-  {
-    id: 'hanoi-wide-096',
-    src: '/assets/events/hanoi-jan-2026/event-wide-096.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 96.png',
-  },
-  {
-    id: 'hanoi-wide-097',
-    src: '/assets/events/hanoi-jan-2026/event-wide-097.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 97.png',
-  },
-  {
-    id: 'hanoi-wide-098',
-    src: '/assets/events/hanoi-jan-2026/event-wide-098.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 98.png',
-  },
-  {
-    id: 'hanoi-wide-099',
-    src: '/assets/events/hanoi-jan-2026/event-wide-099.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 99.png',
-  },
-  {
-    id: 'hanoi-wide-100',
-    src: '/assets/events/hanoi-jan-2026/event-wide-100.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 100.png',
-  },
-  {
-    id: 'hanoi-wide-101',
-    src: '/assets/events/hanoi-jan-2026/event-wide-101.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 101.png',
-  },
-  {
-    id: 'hanoi-wide-102',
-    src: '/assets/events/hanoi-jan-2026/event-wide-102.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 102.png',
-  },
-  {
-    id: 'hanoi-wide-103',
-    src: '/assets/events/hanoi-jan-2026/event-wide-103.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 103.png',
-  },
-  {
-    id: 'hanoi-wide-104',
-    src: '/assets/events/hanoi-jan-2026/event-wide-104.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 104.png',
-  },
-  {
-    id: 'hanoi-wide-105',
-    src: '/assets/events/hanoi-jan-2026/event-wide-105.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 105.png',
-  },
-  {
-    id: 'hanoi-wide-106',
-    src: '/assets/events/hanoi-jan-2026/event-wide-106.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 106.png',
-  },
-  {
-    id: 'hanoi-wide-107',
-    src: '/assets/events/hanoi-jan-2026/event-wide-107.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 107.png',
-  },
-  {
-    id: 'hanoi-wide-108',
-    src: '/assets/events/hanoi-jan-2026/event-wide-108.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 108.png',
-  },
-  {
-    id: 'hanoi-wide-109',
-    src: '/assets/events/hanoi-jan-2026/event-wide-109.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 109.png',
-  },
-  {
-    id: 'hanoi-wide-110',
-    src: '/assets/events/hanoi-jan-2026/event-wide-110.webp',
-    width: 940,
-    height: 788,
-    group: 'wide',
-    groupLabel: 'Ảnh ngang',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh ngang 110.png',
-  },
-  {
-    id: 'hanoi-wide-111',
-    src: '/assets/events/hanoi-jan-2026/event-wide-111.webp',
     width: 940,
     height: 788,
     group: 'wide',
@@ -1096,7 +934,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 8.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 9.png',
   },
   {
     id: 'hanoi-portrait-009',
@@ -1105,7 +943,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 9.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 10.png',
   },
   {
     id: 'hanoi-portrait-010',
@@ -1114,7 +952,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 10.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 13.png',
   },
   {
     id: 'hanoi-portrait-011',
@@ -1123,7 +961,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 11.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 14.png',
   },
   {
     id: 'hanoi-portrait-012',
@@ -1132,7 +970,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 12.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 15.png',
   },
   {
     id: 'hanoi-portrait-013',
@@ -1141,7 +979,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 13.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 16.png',
   },
   {
     id: 'hanoi-portrait-014',
@@ -1150,7 +988,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 14.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 17.png',
   },
   {
     id: 'hanoi-portrait-015',
@@ -1159,7 +997,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 15.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 19.png',
   },
   {
     id: 'hanoi-portrait-016',
@@ -1168,7 +1006,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 16.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 20.png',
   },
   {
     id: 'hanoi-portrait-017',
@@ -1177,7 +1015,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 17.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 21.png',
   },
   {
     id: 'hanoi-portrait-018',
@@ -1186,7 +1024,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 18.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 22.png',
   },
   {
     id: 'hanoi-portrait-019',
@@ -1195,7 +1033,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 19.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 23.png',
   },
   {
     id: 'hanoi-portrait-020',
@@ -1204,7 +1042,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 20.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 25.png',
   },
   {
     id: 'hanoi-portrait-021',
@@ -1213,7 +1051,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 21.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 26.png',
   },
   {
     id: 'hanoi-portrait-022',
@@ -1222,7 +1060,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 22.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 27.png',
   },
   {
     id: 'hanoi-portrait-023',
@@ -1231,7 +1069,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 23.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 28.png',
   },
   {
     id: 'hanoi-portrait-024',
@@ -1240,7 +1078,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 24.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 29.png',
   },
   {
     id: 'hanoi-portrait-025',
@@ -1249,7 +1087,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 25.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 30.png',
   },
   {
     id: 'hanoi-portrait-026',
@@ -1258,7 +1096,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 26.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 31.png',
   },
   {
     id: 'hanoi-portrait-027',
@@ -1267,7 +1105,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 27.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 32.png',
   },
   {
     id: 'hanoi-portrait-028',
@@ -1276,7 +1114,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 28.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 33.png',
   },
   {
     id: 'hanoi-portrait-029',
@@ -1285,7 +1123,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 29.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 34.png',
   },
   {
     id: 'hanoi-portrait-030',
@@ -1294,7 +1132,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 30.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 36.png',
   },
   {
     id: 'hanoi-portrait-031',
@@ -1303,7 +1141,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 31.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 38.png',
   },
   {
     id: 'hanoi-portrait-032',
@@ -1312,7 +1150,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 32.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 40.png',
   },
   {
     id: 'hanoi-portrait-033',
@@ -1321,7 +1159,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 33.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 41.png',
   },
   {
     id: 'hanoi-portrait-034',
@@ -1330,7 +1168,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 34.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 43.png',
   },
   {
     id: 'hanoi-portrait-035',
@@ -1339,7 +1177,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 35.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 46.png',
   },
   {
     id: 'hanoi-portrait-036',
@@ -1348,7 +1186,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 36.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 47.png',
   },
   {
     id: 'hanoi-portrait-037',
@@ -1357,7 +1195,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 37.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 50.png',
   },
   {
     id: 'hanoi-portrait-038',
@@ -1366,7 +1204,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 38.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 51.png',
   },
   {
     id: 'hanoi-portrait-039',
@@ -1375,7 +1213,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 40.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 52.png',
   },
   {
     id: 'hanoi-portrait-040',
@@ -1384,7 +1222,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 41.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 53.png',
   },
   {
     id: 'hanoi-portrait-041',
@@ -1393,7 +1231,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 42.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 54.png',
   },
   {
     id: 'hanoi-portrait-042',
@@ -1402,7 +1240,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 43.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 55.png',
   },
   {
     id: 'hanoi-portrait-043',
@@ -1411,7 +1249,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 44.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 56.png',
   },
   {
     id: 'hanoi-portrait-044',
@@ -1420,7 +1258,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 45.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 57.png',
   },
   {
     id: 'hanoi-portrait-045',
@@ -1429,7 +1267,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 46.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 58.png',
   },
   {
     id: 'hanoi-portrait-046',
@@ -1438,7 +1276,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 47.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 59.png',
   },
   {
     id: 'hanoi-portrait-047',
@@ -1447,7 +1285,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 48.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 60.png',
   },
   {
     id: 'hanoi-portrait-048',
@@ -1456,7 +1294,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 50.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 61.png',
   },
   {
     id: 'hanoi-portrait-049',
@@ -1465,7 +1303,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 51.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 62.png',
   },
   {
     id: 'hanoi-portrait-050',
@@ -1474,7 +1312,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 52.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 63.png',
   },
   {
     id: 'hanoi-portrait-051',
@@ -1483,7 +1321,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 53.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 64.png',
   },
   {
     id: 'hanoi-portrait-052',
@@ -1492,7 +1330,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 54.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 65.png',
   },
   {
     id: 'hanoi-portrait-053',
@@ -1501,7 +1339,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 55.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 66.png',
   },
   {
     id: 'hanoi-portrait-054',
@@ -1510,7 +1348,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 56.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 67.png',
   },
   {
     id: 'hanoi-portrait-055',
@@ -1519,7 +1357,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 57.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 68.png',
   },
   {
     id: 'hanoi-portrait-056',
@@ -1528,7 +1366,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 58.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 69.png',
   },
   {
     id: 'hanoi-portrait-057',
@@ -1537,7 +1375,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 59.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 70.png',
   },
   {
     id: 'hanoi-portrait-058',
@@ -1546,7 +1384,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 60.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 71.png',
   },
   {
     id: 'hanoi-portrait-059',
@@ -1555,7 +1393,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 61.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 72.png',
   },
   {
     id: 'hanoi-portrait-060',
@@ -1564,7 +1402,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 62.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 73.png',
   },
   {
     id: 'hanoi-portrait-061',
@@ -1573,7 +1411,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 63.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 74.png',
   },
   {
     id: 'hanoi-portrait-062',
@@ -1582,7 +1420,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 64.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 76.png',
   },
   {
     id: 'hanoi-portrait-063',
@@ -1591,7 +1429,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 65.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 77.png',
   },
   {
     id: 'hanoi-portrait-064',
@@ -1600,7 +1438,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 66.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 79.png',
   },
   {
     id: 'hanoi-portrait-065',
@@ -1609,7 +1447,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 67.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 81.png',
   },
   {
     id: 'hanoi-portrait-066',
@@ -1618,7 +1456,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 68.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 82.png',
   },
   {
     id: 'hanoi-portrait-067',
@@ -1627,7 +1465,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 69.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 83.png',
   },
   {
     id: 'hanoi-portrait-068',
@@ -1636,7 +1474,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 70.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 84.png',
   },
   {
     id: 'hanoi-portrait-069',
@@ -1645,7 +1483,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 71.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 85.png',
   },
   {
     id: 'hanoi-portrait-070',
@@ -1654,7 +1492,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 72.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 86.png',
   },
   {
     id: 'hanoi-portrait-071',
@@ -1663,7 +1501,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 73.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 87.png',
   },
   {
     id: 'hanoi-portrait-072',
@@ -1672,7 +1510,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 74.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 88.png',
   },
   {
     id: 'hanoi-portrait-073',
@@ -1681,7 +1519,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 75.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 89.png',
   },
   {
     id: 'hanoi-portrait-074',
@@ -1690,7 +1528,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 76.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 90.png',
   },
   {
     id: 'hanoi-portrait-075',
@@ -1699,7 +1537,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 77.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 91.png',
   },
   {
     id: 'hanoi-portrait-076',
@@ -1708,7 +1546,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 79.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 92.png',
   },
   {
     id: 'hanoi-portrait-077',
@@ -1717,7 +1555,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 80.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 93.png',
   },
   {
     id: 'hanoi-portrait-078',
@@ -1726,7 +1564,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 81.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 94.png',
   },
   {
     id: 'hanoi-portrait-079',
@@ -1735,7 +1573,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 82.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 95.png',
   },
   {
     id: 'hanoi-portrait-080',
@@ -1744,7 +1582,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 83.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 96.png',
   },
   {
     id: 'hanoi-portrait-081',
@@ -1753,7 +1591,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 84.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 97.png',
   },
   {
     id: 'hanoi-portrait-082',
@@ -1762,7 +1600,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 85.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 98.png',
   },
   {
     id: 'hanoi-portrait-083',
@@ -1771,7 +1609,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 86.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 99.png',
   },
   {
     id: 'hanoi-portrait-084',
@@ -1780,7 +1618,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 87.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 101.png',
   },
   {
     id: 'hanoi-portrait-085',
@@ -1789,7 +1627,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 88.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 102.png',
   },
   {
     id: 'hanoi-portrait-086',
@@ -1798,7 +1636,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 89.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 103.png',
   },
   {
     id: 'hanoi-portrait-087',
@@ -1807,7 +1645,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 90.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 104.png',
   },
   {
     id: 'hanoi-portrait-088',
@@ -1816,7 +1654,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 91.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 105.png',
   },
   {
     id: 'hanoi-portrait-089',
@@ -1825,7 +1663,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 92.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 106.png',
   },
   {
     id: 'hanoi-portrait-090',
@@ -1834,7 +1672,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 93.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 107.png',
   },
   {
     id: 'hanoi-portrait-091',
@@ -1843,7 +1681,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 94.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 108.png',
   },
   {
     id: 'hanoi-portrait-092',
@@ -1852,7 +1690,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 95.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 109.png',
   },
   {
     id: 'hanoi-portrait-093',
@@ -1861,7 +1699,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 96.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 110.png',
   },
   {
     id: 'hanoi-portrait-094',
@@ -1870,7 +1708,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 97.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 111.png',
   },
   {
     id: 'hanoi-portrait-095',
@@ -1879,7 +1717,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 98.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 112.png',
   },
   {
     id: 'hanoi-portrait-096',
@@ -1888,7 +1726,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 99.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 113.png',
   },
   {
     id: 'hanoi-portrait-097',
@@ -1897,7 +1735,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 100.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 114.png',
   },
   {
     id: 'hanoi-portrait-098',
@@ -1906,7 +1744,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 101.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 115.png',
   },
   {
     id: 'hanoi-portrait-099',
@@ -1915,7 +1753,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 102.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 116.png',
   },
   {
     id: 'hanoi-portrait-100',
@@ -1924,7 +1762,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 103.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 117.png',
   },
   {
     id: 'hanoi-portrait-101',
@@ -1933,7 +1771,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 104.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 118.png',
   },
   {
     id: 'hanoi-portrait-102',
@@ -1942,7 +1780,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 105.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 119.png',
   },
   {
     id: 'hanoi-portrait-103',
@@ -1951,7 +1789,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 106.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 120.png',
   },
   {
     id: 'hanoi-portrait-104',
@@ -1960,7 +1798,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 107.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 121.png',
   },
   {
     id: 'hanoi-portrait-105',
@@ -1969,7 +1807,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 108.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 122.png',
   },
   {
     id: 'hanoi-portrait-106',
@@ -1978,7 +1816,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 109.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 123.png',
   },
   {
     id: 'hanoi-portrait-107',
@@ -1987,7 +1825,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 110.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 124.png',
   },
   {
     id: 'hanoi-portrait-108',
@@ -1996,7 +1834,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 111.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 125.png',
   },
   {
     id: 'hanoi-portrait-109',
@@ -2005,7 +1843,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 112.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 126.png',
   },
   {
     id: 'hanoi-portrait-110',
@@ -2014,7 +1852,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 113.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 127.png',
   },
   {
     id: 'hanoi-portrait-111',
@@ -2023,142 +1861,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'portrait',
     groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 114.png',
-  },
-  {
-    id: 'hanoi-portrait-112',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-112.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 115.png',
-  },
-  {
-    id: 'hanoi-portrait-113',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-113.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 116.png',
-  },
-  {
-    id: 'hanoi-portrait-114',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-114.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 117.png',
-  },
-  {
-    id: 'hanoi-portrait-115',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-115.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 118.png',
-  },
-  {
-    id: 'hanoi-portrait-116',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-116.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 119.png',
-  },
-  {
-    id: 'hanoi-portrait-117',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-117.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 120.png',
-  },
-  {
-    id: 'hanoi-portrait-118',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-118.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 121.png',
-  },
-  {
-    id: 'hanoi-portrait-119',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-119.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 122.png',
-  },
-  {
-    id: 'hanoi-portrait-120',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-120.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 123.png',
-  },
-  {
-    id: 'hanoi-portrait-121',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-121.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 124.png',
-  },
-  {
-    id: 'hanoi-portrait-122',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-122.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 125.png',
-  },
-  {
-    id: 'hanoi-portrait-123',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-123.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 126.png',
-  },
-  {
-    id: 'hanoi-portrait-124',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-124.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 127.png',
-  },
-  {
-    id: 'hanoi-portrait-125',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-125.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
     alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 128.png',
-  },
-  {
-    id: 'hanoi-portrait-126',
-    src: '/assets/events/hanoi-jan-2026/event-portrait-126.webp',
-    width: 1080,
-    height: 1350,
-    group: 'portrait',
-    groupLabel: 'Ảnh dọc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ảnh dọc 129.png',
   },
   {
     id: 'hanoi-moment-001',
@@ -2185,7 +1888,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 3.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 4.png',
   },
   {
     id: 'hanoi-moment-004',
@@ -2194,7 +1897,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 4.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 5.png',
   },
   {
     id: 'hanoi-moment-005',
@@ -2203,7 +1906,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 5.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 6.png',
   },
   {
     id: 'hanoi-moment-006',
@@ -2212,7 +1915,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 6.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 7.png',
   },
   {
     id: 'hanoi-moment-007',
@@ -2221,7 +1924,7 @@ export const eventPhotos = [
     height: 1350,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 7.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 9.png',
   },
   {
     id: 'hanoi-moment-008',
@@ -2230,83 +1933,29 @@ export const eventPhotos = [
     height: 1350,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 8.png',
+    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 10.png',
   },
   {
     id: 'hanoi-moment-009',
     src: '/assets/events/hanoi-jan-2026/event-moment-009.webp',
-    width: 1080,
-    height: 1350,
-    group: 'moment',
-    groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 9.png',
-  },
-  {
-    id: 'hanoi-moment-010',
-    src: '/assets/events/hanoi-jan-2026/event-moment-010.webp',
-    width: 1080,
-    height: 1350,
-    group: 'moment',
-    groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 10.png',
-  },
-  {
-    id: 'hanoi-moment-011',
-    src: '/assets/events/hanoi-jan-2026/event-moment-011.webp',
-    width: 1080,
-    height: 1350,
-    group: 'moment',
-    groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc 12.png',
-  },
-  {
-    id: 'hanoi-moment-012',
-    src: '/assets/events/hanoi-jan-2026/event-moment-012.webp',
-    width: 1159,
-    height: 1600,
-    group: 'moment',
-    groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc IMG_3211.jpg',
-  },
-  {
-    id: 'hanoi-moment-013',
-    src: '/assets/events/hanoi-jan-2026/event-moment-013.webp',
-    width: 950,
-    height: 1600,
+    width: 1179,
+    height: 1986,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
     alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc IMG_3213.jpg',
   },
   {
-    id: 'hanoi-moment-014',
-    src: '/assets/events/hanoi-jan-2026/event-moment-014.webp',
-    width: 930,
-    height: 1600,
-    group: 'moment',
-    groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc IMG_3216.jpg',
-  },
-  {
-    id: 'hanoi-moment-015',
-    src: '/assets/events/hanoi-jan-2026/event-moment-015.webp',
-    width: 995,
-    height: 1600,
-    group: 'moment',
-    groupLabel: 'Khoảnh khắc',
-    alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc IMG_3217.jpg',
-  },
-  {
-    id: 'hanoi-moment-016',
-    src: '/assets/events/hanoi-jan-2026/event-moment-016.webp',
-    width: 969,
-    height: 1600,
+    id: 'hanoi-moment-010',
+    src: '/assets/events/hanoi-jan-2026/event-moment-010.webp',
+    width: 1179,
+    height: 1947,
     group: 'moment',
     groupLabel: 'Khoảnh khắc',
     alt: 'Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - khoảnh khắc IMG_3222.jpg',
   },
   {
-    id: 'hanoi-moment-017',
-    src: '/assets/events/hanoi-jan-2026/event-moment-017.webp',
+    id: 'hanoi-moment-011',
+    src: '/assets/events/hanoi-jan-2026/event-moment-011.webp',
     width: 1179,
     height: 1471,
     group: 'moment',
