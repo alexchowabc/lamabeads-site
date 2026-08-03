@@ -8,7 +8,8 @@
     "build": "vite build && node tools/build_static_routes.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "prepare:jades": "python3 tools/prepare_jades_media.py",
-    "prepare:events": "python3 tools/prepare_event_media.py"
+    "prepare:events": "python3 tools/prepare_event_media.py",
+    "validate:content": "node tools/validate_product_content.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.1.2",

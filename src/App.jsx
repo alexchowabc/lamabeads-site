@@ -28,7 +28,7 @@ import {
 } from 'lucide-react'
 import { brand, contact } from './data/brand'
 import { events, featuredEvent, getEventBySlug, getEventPath } from './data/events'
-import { featuredProduct, products } from './data/products'
+import { featuredProduct, productProfiles, products } from './data/products'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
@@ -105,35 +105,6 @@ const TRUST_PROCESS_STEPS = [
   ['03', 'Phối', 'Gợi ý món đi cùng nếu cần.'],
   ['04', 'Xác nhận', 'Ảnh cận trước khi gửi.'],
 ]
-const PRODUCT_PROFILES = {
-  'cnp-001': { color: 'tím nhạt', metal: 'không rõ', mood: ['dịu', 'tối giản'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-002': { color: 'xanh', metal: 'bạc', mood: ['thanh lịch', 'mềm'], occasion: ['tiệc nhẹ', 'tư vấn'], placement: 'face', weight: 'nổi' },
-  'cnp-003': { color: 'xanh', metal: 'bạc', mood: ['hiện đại', 'gọn'], occasion: ['đi làm', 'tiệc nhẹ'], placement: 'face', weight: 'nổi' },
-  'cnp-004': { color: 'cam', metal: 'vàng', mood: ['ấm', 'trẻ'], occasion: ['hằng ngày', 'đi chơi'], placement: 'face', weight: 'vừa' },
-  'cnp-005': { color: 'xanh', metal: 'bạc', mood: ['nữ tính', 'tươi'], occasion: ['hằng ngày', 'quà tặng'], placement: 'hand', weight: 'vừa' },
-  'cnp-006': { color: 'tím nhạt', metal: 'bạc', mood: ['dịu', 'dễ đeo'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-007': { color: 'xanh lam', metal: 'không rõ', mood: ['trong', 'tối giản'], occasion: ['hằng ngày', 'thiền tĩnh'], placement: 'wrist', weight: 'mềm' },
-  'cnp-008': { color: 'xanh', metal: 'bạc', mood: ['gọn', 'dễ đeo'], occasion: ['hằng ngày', 'đi làm'], placement: 'face', weight: 'nhỏ' },
-  'cnp-009': { color: 'xanh', metal: 'vàng', mood: ['trang trọng', 'trầm'], occasion: ['sự kiện', 'quà tặng'], placement: 'neck', weight: 'nổi' },
-  'cnp-010': { color: 'tím nhạt', metal: 'vàng', mood: ['dịu', 'nữ tính'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-011': { color: 'xanh', metal: 'bạc', mood: ['tươi', 'tự nhiên'], occasion: ['hằng ngày', 'đi chơi'], placement: 'face', weight: 'vừa' },
-  'cnp-012': { color: 'xanh', metal: 'bạc', mood: ['mềm', 'nữ tính'], occasion: ['hằng ngày', 'tiệc nhẹ'], placement: 'face', weight: 'vừa' },
-  'cnp-013': { color: 'xanh nhạt', metal: 'bạc', mood: ['dịu', 'đồng bộ'], occasion: ['hằng ngày', 'quà tặng'], placement: 'neck', weight: 'mềm' },
-  'cnp-014': { color: 'xanh rêu', metal: 'không rõ', mood: ['trầm', 'tự nhiên'], occasion: ['thiền tĩnh', 'quà tặng'], placement: 'wrist', weight: 'vừa' },
-  'cnp-015': { color: 'trắng trong', metal: 'không rõ', mood: ['trong', 'tối giản'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-016': { color: 'xanh loang', metal: 'không rõ', mood: ['dịu', 'tự nhiên'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'vừa' },
-  'cnp-017': { color: 'tím lam', metal: 'không rõ', mood: ['nữ tính', 'nổi bật'], occasion: ['quà tặng', 'tiệc nhẹ'], placement: 'wrist', weight: 'nổi' },
-  'cnp-018': { color: 'trắng trong', metal: 'không rõ', mood: ['thanh khiết', 'tối giản'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-019': { color: 'trắng trong', metal: 'không rõ', mood: ['sang nhẹ', 'tối giản'], occasion: ['tiệc nhẹ', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-020': { color: 'xanh', metal: 'vàng', mood: ['trầm', 'riêng biệt'], occasion: ['thiền tĩnh', 'quà tặng'], placement: 'wrist', weight: 'nổi' },
-  'cnp-021': { color: 'tím lam', metal: 'vàng', mood: ['dịu', 'nữ tính'], occasion: ['hằng ngày', 'quà tặng'], placement: 'neck', weight: 'mềm' },
-  'cnp-022': { color: 'vàng mật ong', metal: 'vàng', mood: ['ấm', 'nổi bật'], occasion: ['quà tặng', 'đi chơi'], placement: 'neck', weight: 'vừa' },
-  'cnp-023': { color: 'tím lavender', metal: 'vàng', mood: ['dịu', 'nữ tính'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-024': { color: 'xanh lam', metal: 'vàng', mood: ['trầm', 'riêng biệt'], occasion: ['thiền tĩnh', 'quà tặng'], placement: 'wrist', weight: 'vừa' },
-  'cnp-025': { color: 'tím lavender', metal: 'bạc', mood: ['dịu', 'nữ tính'], occasion: ['hằng ngày', 'quà tặng'], placement: 'wrist', weight: 'mềm' },
-  'cnp-026': { color: 'xanh rêu', metal: 'không rõ', mood: ['trầm', 'tự nhiên'], occasion: ['thiền tĩnh', 'quà tặng'], placement: 'wrist', weight: 'vừa' },
-}
-
 const slugifyVietnamese = (value = '') => value
   .toString()
   .trim()
@@ -200,7 +171,7 @@ const getProductInquiryHref = (product) => {
   return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
-const getProductProfile = (product) => PRODUCT_PROFILES[product?.id] || {
+const getProductProfile = (product) => productProfiles[product?.id] || {
   color: product?.category || 'ngọc',
   metal: 'không rõ',
   mood: [],
