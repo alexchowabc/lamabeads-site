@@ -1,3 +1,4 @@
+import { statusesFor } from './data/statuses'
 import {
   publicPath,
   categoryBySlug,
@@ -63,11 +64,10 @@ const mobile = (key) => (site.collection.mobile ?? mobileDefaults).includes(key)
 const labels = { ...detailLabels, ...details.labels }
 const wording = { ...emailDefaults, ...concierge.email }
 const personalized = (value) => value.replaceAll('{name}', () => BRAND_NAME)
-const availability = { available: 'Còn hàng', reserved: 'Đã đặt', sold: 'Đã bán' }
+const availability = new Map(statusesFor(site).map(({ id, vi }) => [id, vi]))
 function Availability({ product }) {
-  return availability[product.status] ? (
-    <span className="stock-note">{availability[product.status]}</span>
-  ) : null
+  const label = availability.get(product.status)
+  return label ? <span className="stock-note">{label}</span> : null
 }
 const ALL_FILTER = 'all'
 const VI_COLLATOR = new Intl.Collator('vi', { sensitivity: 'base' })
