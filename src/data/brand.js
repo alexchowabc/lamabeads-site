@@ -1,7 +1,9 @@
+import { site } from './content.js'
+
 const cleanUrl = (value) => String(value || '').replace(/\/+$/, '')
 
 export const brand = {
-  name: import.meta.env.VITE_BRAND_NAME || 'Châu Ngọc Phúc',
+  name: import.meta.env.VITE_BRAND_NAME || site.name,
   siteUrl: cleanUrl(import.meta.env.VITE_SITE_URL || 'https://chaungocphuc.com'),
   locale: 'vi_VN',
   language: 'vi-VN',
@@ -10,8 +12,9 @@ export const brand = {
 }
 
 export const contact = {
-  email: import.meta.env.VITE_CONTACT_EMAIL || 'info@chaungocphuc.com',
-  phone: import.meta.env.VITE_CONTACT_PHONE || '',
-  zalo: import.meta.env.VITE_CONTACT_URL || '',
-  regions: 'Hoa tai · Vòng tay · Vòng cổ · Vòng kiềng',
+  email: import.meta.env.VITE_CONTACT_EMAIL || site.email,
+  phone: import.meta.env.VITE_CONTACT_PHONE || site.phone,
+  zalo: import.meta.env.VITE_CONTACT_URL || site.zalo,
+  hours: site.hours,
+  regions: site.regions,
 }

@@ -4273,3 +4273,39 @@ main {
     opacity: 0 !important;
   }
 }
+
+/* Editorial sections added in the dashboard. */
+.desktop-nav { justify-content:safe center; min-width:0; overflow-x:auto; scrollbar-width:thin; }
+.desktop-nav button { flex-shrink:0; }
+
+.page-block, .page-children { margin-block:clamp(24px,4vw,64px); overflow-wrap:anywhere; }
+.section .page-block, .section .page-children { width:100%; padding-inline:0; }
+.page-content.with-photo { display:grid; grid-template-columns:minmax(0, 2fr) minmax(0,3fr); align-items:center; gap:clamp(24px,5vw,80px); }
+.page-content img { width:100%; max-height:65vh; object-fit:contain; border-radius:18px; }
+.page-content h2 { margin:0; font-size:clamp(27px,3.6vw,52px); line-height:1.2; letter-spacing:-.035em; }
+.page-content h3 { margin:0; font-size:clamp(20px,2vw,28px); }
+.page-content .page-text { white-space:pre-line; line-height:1.75; max-width:68ch; }
+.page-content .button { margin-top:14px; }
+.page-children { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr)); gap:28px; }
+.page-children .page-content { border-top:1px solid #dfdae6; padding-top:22px; display:block; }
+.page-children img { margin-bottom:20px; max-height:340px; }
+@media(max-width:660px){ .page-content.with-photo { grid-template-columns:minmax(0,1fr); } }
+.filter-chip { scroll-margin-block:100px; }
+.stock-note {display:inline-flex!important; width:fit-content; margin:6px 0; padding:5px 10px; border-radius:16px; background:#f3e9f7; color:#5f336e; font-size:13px!important; line-height:1.4}
+.inquiry summary,.subnav summary {cursor:pointer; padding:12px 0}
+.inquiry p {white-space:pre-line}
+.chat-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.chat-links>*{color:inherit;text-decoration:underline;padding:10px 0}
+.subnav {position:relative}
+.desktop-nav .subnav>div {position:absolute;top:100%;left:0;min-width:170px;display:grid;background:white;box-shadow:0 8px 24px #36134320;padding:10px;z-index:5}
+.subnav>div button {text-align:left;min-height:44px}
+@media(max-width:860px){
+.collection-tools .phone-hide {display:none}
+.collection-tools .phone-show {display:flex}
+.subnav>div {padding-left:16px}
+}
+.desktop-nav:has(.subnav[open]) {overflow:visible}
+.desktop-nav .subnav {flex-shrink:0}
+.mobile-menu {overflow-y:auto}
+.mobile-menu .subnav summary {font-size:20px;list-style:none}
+.mobile-menu .subnav[open]>div {display:grid}

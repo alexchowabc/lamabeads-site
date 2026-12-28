@@ -1,3 +1,5 @@
+import { site } from '../src/data/content.js'
+import { slugifyVietnamese } from '../src/data/layout.js'
 import { copyFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -10,33 +12,18 @@ const root = join(__dirname, '..')
 const dist = join(root, 'dist')
 const indexFile = join(dist, 'index.html')
 
-const slugifyVietnamese = (value = '') => value
-  .toString()
-  .trim()
-  .normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '')
-  .replace(/đ/g, 'd')
-  .replace(/Đ/g, 'D')
-  .toLowerCase()
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/^-+|-+$/g, '')
+const pageRoutes = site.menu.filter((m) => /^\/page\/[a-z0-9-]+$/.test(m.path)).map((m) => m.path.slice(1))
+const baseRoutes = ['collection', 'concierge', 'event', 'matching', 'care', 'about', 'contact']
 
-const baseRoutes = [
-  'collection',
-  'concierge',
-  'event',
-  'matching',
-  'care',
-  'about',
-  'contact',
-]
-
-const categoryRoutes = Array.from(new Set(products.map((product) => product.category)))
-  .map((category) => `collection/${slugifyVietnamese(category)}`)
+const categoryRoutes = Array.from(new Set(products.map((product) => product.category))).map(
+  (category) => `collection/${slugifyVietnamese(category)}`,
+)
 
 const productRoutes = products.map((product) => `product/${product.id}`)
 const eventRoutes = events.map((event) => `event/${event.slug}`)
-const routes = Array.from(new Set([...baseRoutes, ...eventRoutes, ...categoryRoutes, ...productRoutes]))
+const routes = Array.from(
+  new Set([...baseRoutes, ...pageRoutes, ...eventRoutes, ...categoryRoutes, ...productRoutes]),
+)
 
 copyFileSync(indexFile, join(dist, '404.html'))
 

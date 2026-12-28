@@ -1,7 +1,10 @@
+import { mediaUrl } from './website.js'
+import { previewProducts } from './content.js'
 import productContent from '../content/products.json' with { type: 'json' }
 
-const imageAsset = (name) => `/assets/product-gallery/images/cnp-products/${name}`
-const videoAsset = (name) => `/assets/product-gallery/videos/cnp-products/${name}`
+const asset = (path) => (globalThis.window?.cnpPublished ? mediaUrl(path) : path)
+const imageAsset = (name) => asset(`/assets/product-gallery/images/cnp-products/${name}`)
+const videoAsset = (name) => asset(`/assets/product-gallery/videos/cnp-products/${name}`)
 
 const defaultVideo = {
   label: 'Góc ánh sáng',
@@ -43,17 +46,19 @@ const normalizeProduct = (product) => {
     ...product,
     previewImage: imageAsset(previewImage),
     galleryImages: galleryImages.map(imageAsset),
-    videos: (product.videos || []).map((video) => normalizeVideo(video, { ...product, previewImage, galleryImages })),
+    videos: (product.videos || []).map((video) =>
+      normalizeVideo(video, { ...product, previewImage, galleryImages }),
+    ),
     highlights: product.highlights || [],
     relatedIds: product.relatedIds || [],
     profile: normalizeProfile(product.profile),
   }
 }
 
-export const products = productContent.map(normalizeProduct)
+export const products = (previewProducts ?? productContent)
+  .filter((item) => !item.archived)
+  .map(normalizeProduct)
 
-export const productProfiles = Object.fromEntries(
-  products.map((product) => [product.id, product.profile]),
-)
+export const productProfiles = Object.fromEntries(products.map((product) => [product.id, product.profile]))
 
 export const featuredProduct = products[0]

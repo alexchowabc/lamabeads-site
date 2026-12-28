@@ -1,0 +1,111 @@
+{
+  "name": "Châu Ngọc Phúc",
+  "email": "info@chaungocphuc.com",
+  "phone": "",
+  "zalo": "",
+  "regions": "Hoa tai · Vòng tay · Vòng cổ · Vòng kiềng",
+  "hours": "09:00 - 18:00",
+  "hero": "cnp-009",
+  "lead": "cnp-003",
+  "video": "/assets/videos/optimized/cnp-purple-necklace-depth.mp4",
+  "poster": "/assets/video-frames/optimized/cnp-purple-necklace-start-frame.avif",
+  "menu": [
+    {
+      "label": "Trang chủ",
+      "path": "/",
+      "route": "home",
+      "visible": true
+    },
+    {
+      "label": "Bộ sưu tập",
+      "path": "/collection",
+      "route": "collection",
+      "visible": true
+    },
+    {
+      "label": "Tư vấn",
+      "path": "/concierge",
+      "route": "concierge",
+      "visible": true
+    },
+    {
+      "label": "EVENT",
+      "path": "/event",
+      "route": "event",
+      "visible": true
+    },
+    {
+      "label": "Chăm sóc",
+      "path": "/care",
+      "route": "care",
+      "visible": true
+    },
+    {
+      "label": "Câu chuyện",
+      "path": "/about",
+      "route": "about",
+      "visible": true
+    },
+    {
+      "label": "Liên hệ",
+      "path": "/contact",
+      "route": "contact",
+      "visible": false
+    }
+  ],
+  "collection": {
+    "title": "Bộ sưu tập",
+    "intro": "Các thiết kế được chọn theo sắc, vân và cảm giác khi lên người.",
+    "category": "Xem sắc ngọc qua ảnh thật, video cận và gợi ý phối phù hợp."
+  },
+  "home": {
+    "title": "Trang sức ngọc",
+    "intro": "Chọn lọc theo sắc, vân và dáng đeo.",
+    "cta": "Xem bộ sưu tập",
+    "featured": "Thiết kế nổi bật",
+    "seoTitle": "Trang sức ngọc chọn lọc",
+    "seoDescription": "{name} giới thiệu trang sức ngọc chọn lọc với ảnh thật, video tự phát và tư vấn riêng theo dáng đeo."
+  },
+  "concierge": {
+    "title": "Chọn ít, chọn đúng.",
+    "intro": "Chia sẻ phong cách bạn thích. {name} gợi ý thiết kế và góc nhìn cần xem thêm.",
+    "subtitle": "Không cần chọn vội.",
+    "text": "Sắc ngọc, độ bóng và tỷ lệ khi lên người nên được nhìn kỹ trước khi quyết định.",
+    "image": "/assets/product-gallery/images/cnp-products/cnp-002-01.jpg"
+  },
+  "event": {
+    "title": "Những buổi gặp riêng.",
+    "intro": "Không gian để khách chạm, thử và nhìn sắc ngọc dưới ánh sáng thật trước khi chọn món phù hợp.",
+    "subtitle": "Lưu lại từng lần gặp."
+  },
+  "care": {
+    "title": "Xem kỹ trước khi chọn.",
+    "intro": "Sắc, vân, độ bóng và khóa/móc cần rõ ràng trước khi sở hữu.",
+    "subtitle": "Giữ độ bóng",
+    "step1": "Đeo sau khi đã dùng nước hoa hoặc mỹ phẩm.",
+    "step2": "Tháo khi rửa tay, tắm, ngủ hoặc làm việc dễ va chạm.",
+    "step3": "Cất riêng trong túi mềm hoặc hộp riêng, tránh để chung với vật sắc cạnh.",
+    "image": "/assets/product-gallery/images/cnp-products/cnp-003-01.jpg"
+  },
+  "about": {
+    "title": "Ngọc có cảm giác riêng.",
+    "intro": "{name} chọn thiết kế theo sắc ngọc, dáng đeo và sự hài hòa khi lên người.",
+    "subtitle": "Chọn ngọc có cảm giác.",
+    "text": "{name} chọn từng thiết kế theo sắc ngọc, dáng đeo và độ hài hòa khi lên người.",
+    "range": "Hoa tai, vòng tay, vòng cổ, nhẫn, vòng kiềng",
+    "view": "Ảnh thật và video tự phát",
+    "consult": "Theo dáng đeo và món phối cùng",
+    "image": "/assets/product-gallery/images/cnp-products/cnp-009-01.jpg",
+    "storyImage": "/assets/product-gallery/images/cnp-products/cnp-003-01.jpg"
+  },
+  "contact": {
+    "title": "Tư vấn riêng.",
+    "intro": "Chọn thiết kế, xem thêm góc cận, rồi quyết định khi đã rõ.",
+    "step1": "Chia sẻ thiết kế bạn thích.",
+    "step2": "Nhận gợi ý dáng đeo.",
+    "step3": "Xác nhận ảnh cận trước khi gửi.",
+    "subtitle": "Đang phân vân?",
+    "text": "Gửi thiết kế bạn thích để được gợi ý nhanh.",
+    "footer": "Trang sức ngọc được tuyển chọn theo sắc, dáng đeo và cảm giác khi lên người."
+  }
+}
