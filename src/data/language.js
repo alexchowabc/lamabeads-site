@@ -6,16 +6,17 @@ const preview = !hostedShop && globalThis.window?.name === 'cnp-preview'
 function readLanguage() {
   if (typeof window === 'undefined') return 'vi'
   const requested = new URLSearchParams(location.search).get('lang')
-  let code = requested
+  let code = languageCode(requested)
   try {
     const storage = preview ? sessionStorage : localStorage
-    if (requested && languageCode(requested) === requested) storage.setItem(key, requested)
+    if (requested && (code !== 'vi' || requested === 'vi')) storage.setItem(key, code)
     else code = storage.getItem(key)
   } catch {}
   return languageCode(code)
 }
 export const language = readLanguage()
 export const tag = languageTag[language]
+export const chinese = language.startsWith('zh')
 if (typeof document !== 'undefined') document.documentElement.lang = tag
 
 export function localizedPath(path, code = language) {

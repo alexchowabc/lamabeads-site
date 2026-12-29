@@ -3,16 +3,34 @@ import dictionary from '../content/translations.json' with { type: 'json' }
 export const languages = [
   ['vi', 'Tiếng Việt'],
   ['en', 'English'],
-  ['zh', '简体中文'],
+  ['zh', '繁體中文'],
+  ['zh-CN', '简体中文'],
 ]
-export const languageCode = (code) => (languages.some(([id]) => id === code) ? code : 'vi')
-export const languageTag = { vi: 'vi-VN', en: 'en-US', zh: 'zh-CN' }
-export const original = (text) => (Object.hasOwn(dictionary, text) ? dictionary[text] : ['', ''])
+export const languageTag = { vi: 'vi-VN', en: 'en-US', zh: 'zh-TW', 'zh-CN': 'zh-CN' }
+export function languageCode(code) {
+  switch (code?.toLowerCase()) {
+    case 'zh':
+    case 'zh-tw':
+    case 'zh-hant':
+    case 'zh-hk':
+      return 'zh'
+    case 'zh-cn':
+    case 'zh-hans':
+      return 'zh-CN'
+    case 'en':
+      return 'en'
+    default:
+      return 'vi'
+  }
+}
+// Keep the existing English and Simplified columns intact in saved drafts.
+export const translationColumns = ['en', 'zh-CN', 'zh']
+export const original = (text) => (Object.hasOwn(dictionary, text) ? dictionary[text] : ['', '', ''])
 export const builtins = Object.keys(dictionary)
 
 export function translator(site, code) {
-  const index = ['en', 'zh'].indexOf(code)
-  const edits = new Map((site.translations || []).map(([source, en, zh]) => [source, [en, zh]]))
+  const index = translationColumns.indexOf(languageCode(code))
+  const edits = new Map((site.translations || []).map(([source, ...values]) => [source, values]))
   return (source, ...args) => {
     if (!source || typeof source !== 'string') return source
     let text = source

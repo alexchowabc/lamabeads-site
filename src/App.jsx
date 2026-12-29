@@ -41,8 +41,8 @@ import {
 } from 'lucide-react'
 import { categoriesFor, slugifyVietnamese, defaultsFor } from './data/layout'
 import { site, sourceSite, tr, localized } from './data/content'
-import { language, changeLanguage, localizedPath, hostedShop } from './data/language'
-import { languages } from './data/translations'
+import { language, chinese, changeLanguage, localizedPath, hostedShop } from './data/language'
+import { languages, languageTag } from './data/translations'
 import { brand, contact } from './data/brand'
 import { events, featuredEvent, getEventBySlug, getEventPath } from './data/events'
 import { featuredProduct, productProfiles, products } from './data/products'
@@ -78,7 +78,7 @@ function Availability({ product }) {
   return label ? <span className="stock-note">{label}</span> : null
 }
 const ALL_FILTER = 'all'
-const collator = new Intl.Collator(language, { sensitivity: 'base' })
+const collator = new Intl.Collator(brand.language, { sensitivity: 'base' })
 const CONTACT_HREF = contact.zalo || `mailto:${contact.email}`
 const CONTACT_LINK_PROPS = contact.zalo ? { target: '_blank', rel: 'noreferrer' } : {}
 const CONTACT_ACTION_LABEL = contact.zalo ? tr('Tư vấn riêng') : tr('Yêu cầu tư vấn riêng')
@@ -569,13 +569,14 @@ const updateDocumentSeo = (route, product, event) => {
   let canonical = document.head.querySelector('link[rel="canonical"]')
 
   for (const [code] of languages) {
+    const alternate = code.startsWith('zh') ? languageTag[code] : code
     const link =
-      document.head.querySelector('link[rel="alternate"][hreflang="' + code + '"]') ||
+      document.head.querySelector('link[rel="alternate"][hreflang="' + alternate + '"]') ||
       document.createElement('link')
     const href = new URL(canonicalHref)
     href.searchParams.set('lang', code)
     link.rel = 'alternate'
-    link.hreflang = code
+    link.hreflang = alternate
     link.href = href.href
     if (!link.isConnected) document.head.append(link)
   }
@@ -2163,7 +2164,7 @@ function Header({
       <div className="header-actions">
         <label className="language-picker">
           <Languages size={17} aria-hidden="true" />
-          <span>{language === 'zh' ? '中文' : language.toUpperCase()}</span>
+          <span>{language === 'zh' ? '繁中' : language === 'zh-CN' ? '简中' : language.toUpperCase()}</span>
           <ChevronDown size={14} aria-hidden="true" />
           <select
             aria-label={tr('Ngôn ngữ')}
@@ -2171,7 +2172,7 @@ function Header({
             onChange={(e) => changeLanguage(e.target.value)}
           >
             {languages.map(([id, name]) => (
-              <option key={id} value={id} lang={id}>
+              <option key={id} value={id} lang={languageTag[id]}>
                 {name}
               </option>
             ))}
@@ -2788,12 +2789,12 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
       labels.size,
       [product.sizeNote, product.availability]
         .filter(Boolean)
-        .map((text) => (/[.!?。！？]$/.test(text) ? text : text + (language === 'zh' ? '。' : '.')))
-        .join(language === 'zh' ? '' : ' '),
+        .map((text) => (/[.!?。！？]$/.test(text) ? text : text + (chinese ? '。' : '.')))
+        .join(chinese ? '' : ' '),
     ],
     [labels.meaning, product.meaning],
     [labels.inspection, product.inspection],
-    [labels.care, [product.care, product.shippingNote].filter(Boolean).join(language === 'zh' ? '' : ' ')],
+    [labels.care, [product.care, product.shippingNote].filter(Boolean).join(chinese ? '' : ' ')],
   ]
   const hasProductVideos = mediaStats.videoCount > 0
   const inquiryHref = getProductInquiryHref(product)
