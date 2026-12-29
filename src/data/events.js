@@ -1,5 +1,7 @@
+import { language } from './language.js'
+import { defaultPhoto } from './translations.js'
 import hanoi from './events/hanoiJan2026.js'
-import { site, previewEvents } from './content.js'
+import { sourceSite as site, previewEvents, localized, tr } from './content.js'
 
 export function editableEvent({ coverPhoto, previewPhotos, totalPhotos, ...event }) {
   return event
@@ -7,7 +9,13 @@ export function editableEvent({ coverPhoto, previewPhotos, totalPhotos, ...event
 
 export const events = (previewEvents ?? site.events ?? [hanoi])
   .filter((event) => !event.archived)
-  .map((event) => {
+  .map((raw) => {
+    const event = localized(raw)
+    if (language !== 'vi')
+      event.photos.forEach((photo, i) => {
+        if (defaultPhoto(raw.photos[i].alt))
+          photo.alt = tr('{0} · Ảnh {1}', [event.title, photo.groupLabel].filter(Boolean).join(' · '), i + 1)
+      })
     const photo = (id) => event.photos.find((item) => item.id === id)
     return {
       ...event,

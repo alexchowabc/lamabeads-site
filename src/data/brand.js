@@ -1,3 +1,4 @@
+import { tag } from './language.js'
 import { site } from './content.js'
 
 const cleanUrl = (value) => String(value || '').replace(/\/+$/, '')
@@ -5,10 +6,8 @@ const cleanUrl = (value) => String(value || '').replace(/\/+$/, '')
 export const brand = {
   name: import.meta.env.VITE_BRAND_NAME || site.name,
   siteUrl: cleanUrl(import.meta.env.VITE_SITE_URL || 'https://chaungocphuc.com'),
-  locale: 'vi_VN',
-  language: 'vi-VN',
-  productLine: 'trang sức ngọc',
-  socialImageAlt: 'Trang sức ngọc chọn lọc',
+  locale: tag.replace('-', '_'),
+  language: tag,
 }
 
 export const contact = {

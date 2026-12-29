@@ -1,14 +1,14 @@
+import { localizedPath } from './data/language'
 import { publicPath, resolveDestination } from './data/website'
 import { products } from './data/products'
 import { events } from './data/events'
 import { Fragment } from 'react'
-import { site } from './data/content'
+import { site, sourceSite, tr } from './data/content'
 import { sectionsFor } from './data/layout'
 
 function Content({ item, nested = false }) {
   const Heading = nested ? 'h3' : 'h2'
-  const target = resolveDestination({ site, products, events }, item)
-  const previewHome = target?.path === '/' && window.name === 'cnp-preview'
+  const target = resolveDestination({ site: sourceSite, products, events }, item)
   return (
     <div className={'page-content' + (item.image ? ' with-photo' : '')}>
       {item.image && <img src={item.image} alt={item.alt || ''} loading="lazy" />}
@@ -17,8 +17,8 @@ function Content({ item, nested = false }) {
         {item.title && <Heading>{item.title}</Heading>}
         {item.text && <p className="page-text">{item.text.replaceAll('{name}', () => site.name)}</p>}
         {target && (
-          <a className="button secondary" href={previewHome ? '/?preview=1' : publicPath(target.path)}>
-            {item.cta || target.label}
+          <a className="button secondary" href={localizedPath(publicPath(target.path))}>
+            {item.cta || tr(target.label)}
           </a>
         )}
       </div>

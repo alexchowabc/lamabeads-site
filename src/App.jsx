@@ -24,6 +24,7 @@ import {
   Filter,
   Gem,
   Images,
+  Languages,
   Mail,
   MapPin,
   Menu,
@@ -39,19 +40,21 @@ import {
   X,
 } from 'lucide-react'
 import { categoriesFor, slugifyVietnamese, defaultsFor } from './data/layout'
-import { site } from './data/content'
+import { site, sourceSite, tr, localized } from './data/content'
+import { language, changeLanguage, localizedPath, hostedShop } from './data/language'
+import { languages } from './data/translations'
 import { brand, contact } from './data/brand'
 import { events, featuredEvent, getEventBySlug, getEventPath } from './data/events'
 import { featuredProduct, productProfiles, products } from './data/products'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
-const home = defaultsFor(site, 'home')
-const care = defaultsFor(site, 'care')
-const concierge = defaultsFor(site, 'concierge')
-const contactPage = defaultsFor(site, 'contact')
-const eventIndex = defaultsFor(site, 'event')
-const details = defaultsFor(site, 'product')
+const home = localized(defaultsFor(sourceSite, 'home'))
+const care = localized(defaultsFor(sourceSite, 'care'))
+const concierge = localized(defaultsFor(sourceSite, 'concierge'))
+const contactPage = localized(defaultsFor(sourceSite, 'contact'))
+const eventIndex = localized(defaultsFor(sourceSite, 'event'))
+const details = localized(defaultsFor(sourceSite, 'product'))
 const SITE_URL = brand.siteUrl
 const BRAND_NAME = brand.name
 const BRAND_LOGO = site.logo || '/assets/brand/cnp-logo-lockup-v2.png'
@@ -59,34 +62,43 @@ const BRAND_SYMBOL = site.logo || '/assets/brand/cnp-symbol-v2.png'
 const HOMEPAGE_DEPTH_VIDEO = site.video
 const HOMEPAGE_DEPTH_POSTER = site.poster
 const DEFAULT_SOCIAL_IMAGE = site.shareImage || featuredProduct.previewImage
-const filters = { ...filterLabels, ...site.collection.filters }
+const filters = { ...localized({ filters: filterLabels }).filters, ...site.collection.filters }
 const mobile = (key) => (site.collection.mobile ?? mobileDefaults).includes(key)
-const labels = { ...detailLabels, ...details.labels }
-const wording = { ...emailDefaults, ...concierge.email }
+const labels = { ...localized({ labels: detailLabels }).labels, ...details.labels }
+const wording = { ...localized(emailDefaults), ...concierge.email }
 const personalized = (value) => value.replaceAll('{name}', () => BRAND_NAME)
-const availability = new Map(statusesFor(site).map(({ id, vi }) => [id, vi]))
+const availability = new Map(
+  statusesFor(sourceSite).map(({ id, vi, en }) => [
+    id,
+    language === 'en' && en && !sourceSite.translations?.some(([s, v]) => s === vi && v) ? en : tr(vi),
+  ]),
+)
 function Availability({ product }) {
   const label = availability.get(product.status)
   return label ? <span className="stock-note">{label}</span> : null
 }
 const ALL_FILTER = 'all'
-const VI_COLLATOR = new Intl.Collator('vi', { sensitivity: 'base' })
+const collator = new Intl.Collator(language, { sensitivity: 'base' })
 const CONTACT_HREF = contact.zalo || `mailto:${contact.email}`
 const CONTACT_LINK_PROPS = contact.zalo ? { target: '_blank', rel: 'noreferrer' } : {}
-const CONTACT_ACTION_LABEL = contact.zalo ? 'Tư vấn riêng' : 'Yêu cầu tư vấn riêng'
+const CONTACT_ACTION_LABEL = contact.zalo ? tr('Tư vấn riêng') : tr('Yêu cầu tư vấn riêng')
 const ContactIcon = contact.zalo ? MessageCircle : Mail
 const EVENT_GALLERY_BATCH_SIZE = 48
-const catalog = categoriesFor(site, products)
+const catalog = categoriesFor(sourceSite, products).map(({ name, children, ...guide }) => ({
+  name,
+  children,
+  ...localized(guide),
+}))
 const COMPLEMENT_CATEGORY_ORDER = catalog.map((c) => c.name)
-const MATCH_SLOT_LABELS = Object.fromEntries(catalog.map((c) => [c.name, c.label || c.name]))
+const MATCH_SLOT_LABELS = Object.fromEntries(catalog.map((c) => [c.name, c.label || tr(c.name)]))
 const CATEGORY_GUIDES = Object.fromEntries(
   catalog.filter((c) => c.title || c.text || c.points.length).map((c) => [c.name, c]),
 )
 const TRUST_PROCESS_STEPS = [
-  ['01', 'Xem', 'Ảnh thật và video tự phát.'],
-  ['02', 'Chọn', 'Theo sắc ngọc, dáng đeo, phong cách.'],
-  ['03', 'Phối', 'Gợi ý món đi cùng nếu cần.'],
-  ['04', 'Xác nhận', 'Ảnh cận trước khi gửi.'],
+  ['01', tr('Xem'), tr('Ảnh thật và video tự phát.')],
+  ['02', tr('Chọn'), tr('Theo sắc ngọc, dáng đeo, phong cách.')],
+  ['03', tr('Phối'), tr('Gợi ý món đi cùng nếu cần.')],
+  ['04', tr('Xác nhận'), tr('Ảnh cận trước khi gửi.')],
 ]
 const getCategorySortRank = (category) => {
   const index = COMPLEMENT_CATEGORY_ORDER.indexOf(category)
@@ -97,7 +109,7 @@ const sortCategories = (categories) =>
   [...categories].sort((first, second) => {
     const rankDelta = getCategorySortRank(first) - getCategorySortRank(second)
 
-    return rankDelta || VI_COLLATOR.compare(first, second)
+    return rankDelta || collator.compare(first, second)
   })
 
 const getCategoryPath = (category) =>
@@ -119,7 +131,7 @@ const uniqueProfileValues = (items, selector, { exclude = [] } = {}) => {
         })
         .filter((value) => value && !excluded.has(value)),
     ),
-  ).sort(VI_COLLATOR.compare)
+  ).sort(collator.compare)
 }
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -167,23 +179,23 @@ const getMatchSignals = (baseProduct, candidate) => {
   const sharedOccasion = getSharedValues(candidateProfile.occasion, baseProfile.occasion)
 
   if (baseProfile.color === candidateProfile.color) {
-    signals.push({ label: 'Sắc ngọc', value: `Cùng tông ${candidateProfile.color}` })
+    signals.push({ label: tr('Sắc ngọc'), value: tr('Cùng tông {0}', tr(candidateProfile.color)) })
   }
 
   if (baseProfile.metal !== 'không rõ' && baseProfile.metal === candidateProfile.metal) {
-    signals.push({ label: 'Chi tiết', value: `Cùng ánh ${candidateProfile.metal}` })
+    signals.push({ label: tr('Chi tiết'), value: tr('Cùng ánh {0}', tr(candidateProfile.metal)) })
   }
 
   if (baseProfile.placement !== candidateProfile.placement) {
-    signals.push({ label: 'Vị trí', value: getPlacementLabel(candidate) })
+    signals.push({ label: tr('Vị trí'), value: getPlacementLabel(candidate) })
   }
 
   if (sharedMood[0]) {
-    signals.push({ label: 'Cảm giác', value: sharedMood[0] })
+    signals.push({ label: tr('Cảm giác'), value: tr(sharedMood[0]) })
   }
 
   if (sharedOccasion[0]) {
-    signals.push({ label: 'Dịp dùng', value: sharedOccasion[0] })
+    signals.push({ label: tr('Dịp dùng'), value: tr(sharedOccasion[0]) })
   }
 
   return signals
@@ -196,7 +208,7 @@ const getMatchReason = (baseProduct, candidate) => {
     .map((signal) => signal.value)
     .join(' · ')
 
-  return reason || `Tạo điểm nhấn ở ${getPlacementLabel(candidate).toLowerCase()}`
+  return reason || tr('Tạo điểm nhấn ở {0}', getPlacementLabel(candidate).toLowerCase())
 }
 
 const getMatchScore = (baseProduct, candidate) => {
@@ -239,7 +251,7 @@ const getMatchedProducts = (baseProduct, limit = 4) => {
         b.score - a.score ||
         COMPLEMENT_CATEGORY_ORDER.indexOf(a.product.category) -
           COMPLEMENT_CATEGORY_ORDER.indexOf(b.product.category) ||
-        VI_COLLATOR.compare(a.product.name, b.product.name),
+        collator.compare(a.product.name, b.product.name),
     )
 
   const picked = candidates.filter((item) => {
@@ -298,21 +310,35 @@ const getRouteSeo = (route, product, event = featuredEvent) => {
     }
   }
   if (route.name === 'collection') {
-    const category = route.category
+    const category = tr(route.category)
     return {
-      title: category ? `${category} ngọc | ${BRAND_NAME}` : `Bộ sưu tập trang sức ngọc | ${BRAND_NAME}`,
+      title: category
+        ? tr('{0} ngọc | {1}', category, BRAND_NAME)
+        : tr('Bộ sưu tập trang sức ngọc | {0}', BRAND_NAME),
       description: category
-        ? `Khám phá các thiết kế ${category.toLowerCase()} ngọc của ${BRAND_NAME} với ảnh thật, video, chất liệu và gợi ý phối món thanh lịch.`
-        : `Khám phá bộ sưu tập trang sức ngọc được chọn lọc theo sắc ngọc, dáng đeo và cảm giác khi lên người của ${BRAND_NAME}.`,
+        ? tr(
+            'Khám phá các thiết kế {0} ngọc của {1} với ảnh thật, video, chất liệu và gợi ý phối món thanh lịch.',
+            category.toLowerCase(),
+            BRAND_NAME,
+          )
+        : tr(
+            'Khám phá bộ sưu tập trang sức ngọc được chọn lọc theo sắc ngọc, dáng đeo và cảm giác khi lên người của {0}.',
+            BRAND_NAME,
+          ),
       image: DEFAULT_SOCIAL_IMAGE,
-      imageAlt: category ? `${category} ngọc ${BRAND_NAME}` : `Bộ sưu tập trang sức ngọc ${BRAND_NAME}`,
+      imageAlt: category
+        ? tr('{0} ngọc {1}', category, BRAND_NAME)
+        : tr('Bộ sưu tập trang sức ngọc {0}', BRAND_NAME),
     }
   }
 
   if (route.name === 'product' && product) {
     return {
       title: `${product.name} | ${BRAND_NAME}`,
-      description: `${product.shortDescription} Xem ảnh thật, chất liệu, ý nghĩa, gợi ý phối món và hướng dẫn bảo quản trước khi yêu cầu tư vấn riêng.`,
+      description: tr(
+        '{0} Xem ảnh thật, chất liệu, ý nghĩa, gợi ý phối món và hướng dẫn bảo quản trước khi yêu cầu tư vấn riêng.',
+        product.shortDescription,
+      ),
       image: product.previewImage,
       imageAlt: product.name,
     }
@@ -320,26 +346,36 @@ const getRouteSeo = (route, product, event = featuredEvent) => {
 
   if (route.name === 'concierge') {
     return {
-      title: `Tư vấn riêng | ${BRAND_NAME}`,
-      description: `Yêu cầu tư vấn riêng để ${BRAND_NAME} gợi ý thiết kế ngọc theo dáng đeo, phong cách và món muốn phối cùng.`,
+      title: tr('Tư vấn riêng | {0}', BRAND_NAME),
+      description: tr(
+        'Yêu cầu tư vấn riêng để {0} gợi ý thiết kế ngọc theo dáng đeo, phong cách và món muốn phối cùng.',
+        BRAND_NAME,
+      ),
       image: DEFAULT_SOCIAL_IMAGE,
-      imageAlt: `Tư vấn chọn trang sức ngọc ${BRAND_NAME}`,
+      imageAlt: tr('Tư vấn chọn trang sức ngọc {0}', BRAND_NAME),
     }
   }
 
   if (route.name === 'events') {
     return {
-      title: `Sự kiện | ${BRAND_NAME}`,
-      description: `Những buổi gặp riêng của ${BRAND_NAME}: ảnh thật, không khí sự kiện và khoảnh khắc khách thử trang sức ngọc trực tiếp.`,
+      title: tr('Sự kiện | {0}', BRAND_NAME),
+      description: tr(
+        'Những buổi gặp riêng của {0}: ảnh thật, không khí sự kiện và khoảnh khắc khách thử trang sức ngọc trực tiếp.',
+        BRAND_NAME,
+      ),
       image: event?.coverPhoto?.src || DEFAULT_SOCIAL_IMAGE,
-      imageAlt: `Sự kiện ${BRAND_NAME}`,
+      imageAlt: tr('Sự kiện {0}', BRAND_NAME),
     }
   }
 
   if (route.name === 'event' && event) {
     return {
       title: `${event.shortTitle || event.title} | ${BRAND_NAME}`,
-      description: `Xem ${event.totalPhotos} khoảnh khắc thật từ ${event.sourceLabel || event.title}: khách xem ngọc, thử dáng đeo và tư vấn trực tiếp.`,
+      description: tr(
+        'Xem {0} khoảnh khắc thật từ {1}: khách xem ngọc, thử dáng đeo và tư vấn trực tiếp.',
+        event.totalPhotos,
+        event.sourceLabel || event.title,
+      ),
       image: event.coverPhoto?.src || event.previewPhotos?.[0]?.src || DEFAULT_SOCIAL_IMAGE,
       imageAlt: event.coverPhoto?.alt || event.title,
     }
@@ -347,35 +383,47 @@ const getRouteSeo = (route, product, event = featuredEvent) => {
 
   if (route.name === 'care') {
     return {
-      title: `Chăm sóc và kiểm tra ngọc | ${BRAND_NAME}`,
-      description: `Cách ${BRAND_NAME} xác nhận ảnh, video, tình trạng thiết kế, đóng gói và hướng dẫn bảo quản trang sức ngọc.`,
+      title: tr('Chăm sóc và kiểm tra ngọc | {0}', BRAND_NAME),
+      description: tr(
+        'Cách {0} xác nhận ảnh, video, tình trạng thiết kế, đóng gói và hướng dẫn bảo quản trang sức ngọc.',
+        BRAND_NAME,
+      ),
       image: DEFAULT_SOCIAL_IMAGE,
-      imageAlt: `Kiểm tra và chăm sóc trang sức ngọc ${BRAND_NAME}`,
+      imageAlt: tr('Kiểm tra và chăm sóc trang sức ngọc {0}', BRAND_NAME),
     }
   }
 
   if (route.name === 'about') {
     return {
-      title: `Câu chuyện ${BRAND_NAME} | Chọn ngọc có cảm giác riêng`,
-      description: `Tìm hiểu cách ${BRAND_NAME} chọn trang sức ngọc theo màu sắc, dáng đeo, độ bóng và cảm giác khi sử dụng.`,
+      title: tr('Câu chuyện {0} | Chọn ngọc có cảm giác riêng', BRAND_NAME),
+      description: tr(
+        'Tìm hiểu cách {0} chọn trang sức ngọc theo màu sắc, dáng đeo, độ bóng và cảm giác khi sử dụng.',
+        BRAND_NAME,
+      ),
       image: DEFAULT_SOCIAL_IMAGE,
-      imageAlt: `Câu chuyện ${BRAND_NAME}`,
+      imageAlt: tr('Câu chuyện {0}', BRAND_NAME),
     }
   }
 
   if (route.name === 'contact') {
     return {
-      title: `Liên hệ tư vấn | ${BRAND_NAME}`,
-      description: `Liên hệ ${BRAND_NAME} để xem thêm ảnh thật, chất liệu, kích thước, dáng đeo và tình trạng từng thiết kế trước khi yêu cầu tư vấn.`,
+      title: tr('Liên hệ tư vấn | {0}', BRAND_NAME),
+      description: tr(
+        'Liên hệ {0} để xem thêm ảnh thật, chất liệu, kích thước, dáng đeo và tình trạng từng thiết kế trước khi yêu cầu tư vấn.',
+        BRAND_NAME,
+      ),
       image: DEFAULT_SOCIAL_IMAGE,
-      imageAlt: `Liên hệ ${BRAND_NAME}`,
+      imageAlt: tr('Liên hệ {0}', BRAND_NAME),
     }
   }
 
   if (route.name === 'notfound') {
     return {
-      title: `Không tìm thấy trang | ${BRAND_NAME}`,
-      description: `Trang bạn đang tìm không tồn tại. Quay lại trang chủ hoặc xem bộ sưu tập hiện có của ${BRAND_NAME}.`,
+      title: tr('Không tìm thấy trang | {0}', BRAND_NAME),
+      description: tr(
+        'Trang bạn đang tìm không tồn tại. Quay lại trang chủ hoặc xem bộ sưu tập hiện có của {0}.',
+        BRAND_NAME,
+      ),
       image: DEFAULT_SOCIAL_IMAGE,
       imageAlt: BRAND_NAME,
     }
@@ -385,7 +433,7 @@ const getRouteSeo = (route, product, event = featuredEvent) => {
     title: `${BRAND_NAME} | ${site.home.seoTitle}`,
     description: site.home.seoDescription.replaceAll('{name}', () => BRAND_NAME),
     image: DEFAULT_SOCIAL_IMAGE,
-    imageAlt: `Trang sức ngọc ${BRAND_NAME}`,
+    imageAlt: tr('Trang sức ngọc {0}', BRAND_NAME),
   }
 }
 
@@ -430,7 +478,7 @@ const updateStructuredData = (route, product, event, seo, canonicalHref) => {
     name: BRAND_NAME,
     url: SITE_URL,
     publisher: { '@id': `${SITE_URL}/#organization` },
-    inLanguage: 'vi-VN',
+    inLanguage: brand.language,
   }
   const currentPage = {
     '@type': 'WebPage',
@@ -439,7 +487,7 @@ const updateStructuredData = (route, product, event, seo, canonicalHref) => {
     name: seo.title,
     description: seo.description,
     isPartOf: { '@id': `${SITE_URL}/#website` },
-    inLanguage: 'vi-VN',
+    inLanguage: brand.language,
     primaryImageOfPage: {
       '@type': 'ImageObject',
       url: toAbsoluteUrl(seo.image),
@@ -458,13 +506,13 @@ const updateStructuredData = (route, product, event, seo, canonicalHref) => {
         toAbsoluteUrl,
       ),
       brand: { '@id': `${SITE_URL}/#organization` },
-      category: product.category,
+      category: tr(product.category),
       material: product.materials,
       url: canonicalHref,
       additionalProperty: [
-        { '@type': 'PropertyValue', name: 'Tình trạng', value: product.availability },
-        { '@type': 'PropertyValue', name: 'Ý nghĩa', value: product.meaning },
-        { '@type': 'PropertyValue', name: 'Kiểm tra trước khi chọn', value: product.inspection },
+        { '@type': 'PropertyValue', name: tr('Tình trạng'), value: product.availability },
+        { '@type': 'PropertyValue', name: tr('Ý nghĩa'), value: product.meaning },
+        { '@type': 'PropertyValue', name: tr('Kiểm tra trước khi chọn'), value: product.inspection },
       ],
     })
   }
@@ -516,10 +564,21 @@ const updateDocumentSeo = (route, product, event) => {
     icon.removeAttribute('type')
     document.head.append(icon)
   }
-  const canonicalHref = `${SITE_URL}${publicPath(getRoutePath(route))}`
+  const canonicalHref = `${hostedShop ? location.origin : SITE_URL}${localizedPath(publicPath(getRoutePath(route)))}`
   const imageHref = toAbsoluteUrl(seo.image)
   let canonical = document.head.querySelector('link[rel="canonical"]')
 
+  for (const [code] of languages) {
+    const link =
+      document.head.querySelector('link[rel="alternate"][hreflang="' + code + '"]') ||
+      document.createElement('link')
+    const href = new URL(canonicalHref)
+    href.searchParams.set('lang', code)
+    link.rel = 'alternate'
+    link.hreflang = code
+    link.href = href.href
+    if (!link.isConnected) document.head.append(link)
+  }
   document.title = seo.title
   setMetaTag('meta[name="description"]', 'name', 'description', seo.description)
   setMetaTag('meta[property="og:title"]', 'property', 'og:title', seo.title)
@@ -543,7 +602,7 @@ const updateDocumentSeo = (route, product, event) => {
     'meta[property="product:category"]',
     'property',
     'product:category',
-    route.name === 'product' ? product?.category : '',
+    route.name === 'product' ? tr(product?.category) : '',
   )
 
   if (!canonical) {
@@ -561,49 +620,53 @@ const createProductMedia = (product) => [
     type: 'image',
     src,
     poster: src,
-    label: index === 0 ? 'Góc chính' : `Chi tiết ${index + 1}`,
+    label: index === 0 ? tr('Góc chính') : tr('Chi tiết {0}', index + 1),
     description:
       index === 0
-        ? 'Góc nhìn tổng thể để cảm nhận tỷ lệ và dáng đeo.'
-        : 'Góc cận để quan sát vân, chất liệu và độ bóng.',
+        ? tr('Góc nhìn tổng thể để cảm nhận tỷ lệ và dáng đeo.')
+        : tr('Góc cận để quan sát vân, chất liệu và độ bóng.'),
   })),
   ...(product.videos || []).map((video, index) => ({
     type: 'video',
     src: video.src,
     poster: video.poster || product.previewImage,
-    label: video.label || `Chuyển động ${index + 1}`,
+    label: video.label || tr('Chuyển động {0}', index + 1),
     duration: video.duration || '',
     description:
-      video.description || 'Video giúp cảm nhận độ bóng, chuyển động và ánh sáng trên bề mặt ngọc.',
+      video.description || tr('Video giúp cảm nhận độ bóng, chuyển động và ánh sáng trên bề mặt ngọc.'),
   })),
 ]
 
 const getProductMediaStats = (product) => {
   const imageCount = product.galleryImages?.length || 0
   const videoCount = product.videos?.length || 0
-  const summary = [imageCount ? `${imageCount} ảnh` : '', videoCount ? `${videoCount} video` : '']
+  const summary = [imageCount ? tr('{0} ảnh', imageCount) : '', videoCount ? tr('{0} video', videoCount) : '']
     .filter(Boolean)
     .join(' · ')
 
   return {
     imageCount,
     videoCount,
-    summary: summary || 'Góc nhìn riêng',
-    videoLabel: videoCount ? `${videoCount} video ánh sáng` : '',
+    summary: summary || tr('Góc nhìn riêng'),
+    videoLabel: videoCount ? tr('{0} video ánh sáng', videoCount) : '',
   }
 }
 
 const formatMediaCount = (mediaItems) => {
   const imageCount = mediaItems.filter((item) => item.type === 'image').length
   const videoCount = mediaItems.filter((item) => item.type === 'video').length
-  return [imageCount ? `${imageCount} ảnh` : '', videoCount ? `${videoCount} video` : '']
+  return [imageCount ? tr('{0} ảnh', imageCount) : '', videoCount ? tr('{0} video', videoCount) : '']
     .filter(Boolean)
     .join(' · ')
 }
 
 const getSearchText = (product) =>
   [
+    product.id,
     product.name,
+    tr(product.category),
+    tr(product.subcategory),
+    tr(product.origin),
     product.category,
     product.subcategory || '',
     product.origin,
@@ -619,14 +682,13 @@ const sortProductList = (items, sortMode) => {
   const sorted = [...items]
 
   if (sortMode === 'name') {
-    return sorted.sort((a, b) => VI_COLLATOR.compare(a.name, b.name))
+    return sorted.sort((a, b) => collator.compare(a.name, b.name))
   }
 
   if (sortMode === 'category') {
     return sorted.sort(
       (a, b) =>
-        getCategorySortRank(a.category) - getCategorySortRank(b.category) ||
-        VI_COLLATOR.compare(a.name, b.name),
+        getCategorySortRank(a.category) - getCategorySortRank(b.category) || collator.compare(a.name, b.name),
     )
   }
 
@@ -634,7 +696,8 @@ const sortProductList = (items, sortMode) => {
 }
 
 function parseRoute(
-  pathname = new URLSearchParams(window.location.search).get('view') || window.location.pathname,
+  pathname = new URLSearchParams(window.location.search).get('view') ||
+    (hostedShop ? '/' : window.location.pathname),
 ) {
   const path = ((pathname || '/') + '').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/'
 
@@ -929,7 +992,7 @@ function App() {
     if (!product?.id) return
     const targetPath = createPath(`/product/${product.id}`)
     if (targetPath !== window.location.pathname || window.location.search.includes('view=')) {
-      window.history.pushState({}, '', publicPath(targetPath))
+      window.history.pushState({}, '', localizedPath(publicPath(targetPath)))
     }
     setRoute(parseRoute(targetPath))
   }, [])
@@ -937,7 +1000,7 @@ function App() {
   const navigate = useCallback((path) => {
     const targetPath = createPath(path)
     if (targetPath !== window.location.pathname || window.location.search.includes('view=')) {
-      window.history.pushState({}, '', publicPath(targetPath))
+      window.history.pushState({}, '', localizedPath(publicPath(targetPath)))
     }
     setMenuOpen(false)
     setRoute(parseRoute(targetPath))
@@ -1051,7 +1114,7 @@ function App() {
       location.pathname !== '/' &&
       location.pathname.replace(/\/+$/, '') !== canonical
     )
-      history.replaceState({}, '', publicPath(canonical))
+      history.replaceState({}, '', localizedPath(publicPath(canonical)))
     updateDocumentSeo(route, selectedProduct, selectedEvent)
   }, [route, selectedProduct, selectedEvent])
 
@@ -1154,7 +1217,7 @@ function App() {
         <div className="route-progress" aria-hidden="true" ref={routeProgressRef}>
           <span />
         </div>
-        <main ref={mainRef} tabIndex="-1" aria-label="Nội dung chính">
+        <main ref={mainRef} tabIndex="-1" aria-label={tr('Nội dung chính')}>
           {route.name.startsWith('page-') ? (
             <CustomPage route={route.name} />
           ) : route.name === 'home' ? (
@@ -1274,7 +1337,7 @@ function HomeSignature({ products, onExplore, onSelect }) {
               sizes={index === 0 ? '(max-width: 860px) 100vw, 48vw' : '(max-width: 860px) 45vw, 16vw'}
             />
             <span>
-              <small>{product.category}</small>
+              <small>{tr(product.category)}</small>
               <strong>{product.name}</strong>
               <Availability product={product} />
             </span>
@@ -1300,11 +1363,11 @@ function ChatLinks({ text }) {
                 await navigator.clipboard.writeText(text)
                 setCopied(true)
               } catch {
-                window.prompt('Sao chép nội dung', text)
+                window.prompt(tr('Sao chép nội dung'), text)
               }
             }}
           >
-            {copied ? 'Đã sao chép · Dán vào Zalo' : 'Sao chép cho Zalo'}
+            {copied ? tr('Đã sao chép · Dán vào Zalo') : tr('Sao chép cho Zalo')}
           </button>
           <a href={contact.zalo} target="_blank" rel="noreferrer">
             Zalo ↗
@@ -1320,11 +1383,11 @@ function ChatLinks({ text }) {
   )
 }
 function ConciergePage({ onNavigate }) {
-  const preferenceGroups = (concierge.questions ?? questions).map((q, i) => ({
+  const preferenceGroups = (concierge.questions ?? localized(questions)).map((q, i) => ({
     ...q,
     options:
       i === 0 && !q.options.filter(Boolean).length
-        ? catalog.filter((c) => products.some((p) => p.category === c.name)).map((c) => c.name)
+        ? catalog.filter((c) => products.some((p) => p.category === c.name)).map((c) => tr(c.name))
         : q.options.filter(Boolean),
   }))
   const [selectedPreferences, setSelectedPreferences] = useState(() =>
@@ -1357,7 +1420,7 @@ function ConciergePage({ onNavigate }) {
                     </button>
                   </div>
                 </div>
-                <div className="consult-panel" aria-label="Gợi ý thông tin tư vấn">
+                <div className="consult-panel" aria-label={tr('Gợi ý thông tin tư vấn')}>
                   {preferenceGroups.map((group) => (
                     <div className="preference-row" key={group.label}>
                       <span>{group.label}</span>
@@ -1376,11 +1439,11 @@ function ConciergePage({ onNavigate }) {
                     </div>
                   ))}
                   <details className="inquiry">
-                    <summary>Xem nội dung gửi</summary>
+                    <summary>{tr('Xem nội dung gửi')}</summary>
                     <p>{inquiryBody(null, selectedPreferences)}</p>
                   </details>
                   <a className="text-link" href={getProductInquiryHref(null, selectedPreferences)}>
-                    Gửi email
+                    {tr('Gửi email')}
                   </a>
                   <ChatLinks text={inquiryBody(null, selectedPreferences)} />
                 </div>
@@ -1405,7 +1468,7 @@ function ConciergePage({ onNavigate }) {
               <div className="concierge-media-row reveal-up">
                 <ProductImageFrame
                   src={site.concierge.image}
-                  alt="Hoa tai ngọc xanh dáng rơi"
+                  alt={tr('Hoa tai ngọc xanh dáng rơi')}
                   className="concierge-media"
                   sizes="(max-width: 860px) 100vw, 38vw"
                 />
@@ -1442,11 +1505,11 @@ function EventsPage({ events: eventItems, onSelect }) {
                   <p className="section-kicker">{eventIndex.label}</p>
                   {!site.event.hideTitle && <h1>{site.event.title}</h1>}
                   <p>{site.event.intro}</p>
-                  <div className="event-stat-row" aria-label="Tóm tắt sự kiện">
+                  <div className="event-stat-row" aria-label={tr('Tóm tắt sự kiện')}>
                     {[
-                      [MapPin, 'Không gian', `${eventItems.length} sự kiện`],
-                      [Clock3, 'Ghi lại', 'Ảnh thật'],
-                      [Images, 'Thư viện', `${totalPhotos} ảnh`],
+                      [MapPin, tr('Không gian'), tr('{0} sự kiện', eventItems.length)],
+                      [Clock3, tr('Ghi lại'), tr('Ảnh thật')],
+                      [Images, tr('Thư viện'), tr('{0} ảnh', totalPhotos)],
                     ].map(([Icon, label, value]) => (
                       <span key={label}>
                         <Icon size={18} />
@@ -1461,7 +1524,7 @@ function EventsPage({ events: eventItems, onSelect }) {
                   <button
                     className="events-feature-card parallax-layer"
                     type="button"
-                    aria-label={`Xem ${featured.shortTitle || featured.title}`}
+                    aria-label={tr('Xem {0}', featured.shortTitle || featured.title)}
                     onClick={() => onSelect(featured)}
                   >
                     <OptimizedImage
@@ -1518,7 +1581,7 @@ function EventsPage({ events: eventItems, onSelect }) {
                           <small>{event.sourceLabel}</small>
                           <strong>{event.indexTitle || event.shortTitle || event.title}</strong>
                           <p>{event.indexLead || event.description}</p>
-                          <em>{event.totalPhotos} ảnh</em>
+                          <em>{tr('{0} ảnh', event.totalPhotos)}</em>
                         </span>
                         <ArrowRight className="motion-cue" size={18} />
                       </button>
@@ -1557,9 +1620,9 @@ function EventPage({ event, onBack }) {
   const activePhoto = activePhotoIndex === null ? null : filteredPhotos[activePhotoIndex]
   const hiddenPhotoCount = Math.max(0, filteredPhotos.length - visiblePhotos.length)
   const stats = [
-    [MapPin, 'Địa điểm', event?.location || ''],
-    [Clock3, 'Thời gian', event?.date || ''],
-    [Images, 'Khoảnh khắc', `${event?.totalPhotos || eventPhotos.length} ảnh`],
+    [MapPin, tr('Địa điểm'), event?.location || ''],
+    [Clock3, tr('Thời gian'), event?.date || ''],
+    [Images, tr('Khoảnh khắc'), tr('{0} ảnh', event?.totalPhotos || eventPhotos.length)],
   ]
 
   const openPhoto = useCallback(
@@ -1635,14 +1698,14 @@ function EventPage({ event, onBack }) {
     <section className="luxury-page section event-page" ref={eventRef}>
       <button className="event-back-link text-link reveal-up" type="button" onClick={onBack}>
         <ChevronLeft size={16} />
-        Tất cả sự kiện
+        {tr('Tất cả sự kiện')}
       </button>
       <div className="event-hero reveal-up">
         <div className="event-hero-copy">
-          <p className="section-kicker">{event?.eyebrow || 'EVENT'}</p>
+          <p className="section-kicker">{event?.eyebrow || tr('EVENT')}</p>
           <h1>{event?.detailTitle || event?.title}</h1>
           <p>{event?.detailLead || event?.description}</p>
-          <div className="event-stat-row" aria-label="Thông tin sự kiện">
+          <div className="event-stat-row" aria-label={tr('Thông tin sự kiện')}>
             {stats.map(([Icon, label, value]) => (
               <span key={label}>
                 <Icon size={18} />
@@ -1652,7 +1715,7 @@ function EventPage({ event, onBack }) {
             ))}
           </div>
         </div>
-        <div className="event-hero-gallery" aria-label="Ảnh nổi bật từ sự kiện">
+        <div className="event-hero-gallery" aria-label={tr('Ảnh nổi bật từ sự kiện')}>
           {featuredPhotos.map((photo, index) => (
             <figure className={`event-hero-card ${index === 0 ? 'is-main' : ''}`} key={photo.id}>
               <OptimizedImage
@@ -1682,13 +1745,13 @@ function EventPage({ event, onBack }) {
       <div className="event-gallery-section" id="event-gallery">
         <div className="event-gallery-heading reveal-up">
           <div>
-            <p className="section-kicker">Thư viện sự kiện</p>
-            <h2>{event?.galleryTitle || `${eventPhotos.length} khoảnh khắc thật.`}</h2>
+            <p className="section-kicker">{tr('Thư viện sự kiện')}</p>
+            <h2>{event?.galleryTitle || tr('{0} khoảnh khắc thật.', eventPhotos.length)}</h2>
           </div>
           <p>{event?.galleryDescription}</p>
         </div>
 
-        <div className="event-gallery-controls reveal-up" aria-label="Lọc ảnh sự kiện">
+        <div className="event-gallery-controls reveal-up" aria-label={tr('Lọc ảnh sự kiện')}>
           {eventGroups.map((group) => (
             <button
               key={group.id}
@@ -1703,7 +1766,7 @@ function EventPage({ event, onBack }) {
         </div>
 
         <div className="event-gallery-count" aria-live="polite">
-          Đang hiển thị {visiblePhotos.length} / {filteredPhotos.length} ảnh
+          {tr('Đang hiển thị {0} / {1} ảnh', visiblePhotos.length, filteredPhotos.length)}
         </div>
 
         <div className="event-photo-grid reveal-stagger">
@@ -1719,7 +1782,7 @@ function EventPage({ event, onBack }) {
               type="button"
               onClick={() => setVisibleCount((count) => count + EVENT_GALLERY_BATCH_SIZE)}
             >
-              Xem thêm {Math.min(EVENT_GALLERY_BATCH_SIZE, hiddenPhotoCount)} ảnh
+              {tr('Xem thêm {0} ảnh', Math.min(EVENT_GALLERY_BATCH_SIZE, hiddenPhotoCount))}
               <ArrowRight className="motion-cue" size={16} />
             </button>
           </div>
@@ -1732,13 +1795,13 @@ function EventPage({ event, onBack }) {
             className="event-lightbox"
             role="dialog"
             aria-modal="true"
-            aria-label="Ảnh sự kiện"
+            aria-label={tr('Ảnh sự kiện')}
             onClick={closeLightbox}
           >
             <button
               className="event-lightbox-close"
               type="button"
-              aria-label="Đóng ảnh"
+              aria-label={tr('Đóng ảnh')}
               onClick={closeLightbox}
             >
               <X size={22} />
@@ -1746,7 +1809,7 @@ function EventPage({ event, onBack }) {
             <button
               className="event-lightbox-nav is-prev"
               type="button"
-              aria-label="Ảnh trước"
+              aria-label={tr('Ảnh trước')}
               onClick={(event) => {
                 event.stopPropagation()
                 moveLightbox(-1)
@@ -1773,7 +1836,7 @@ function EventPage({ event, onBack }) {
             <button
               className="event-lightbox-nav is-next"
               type="button"
-              aria-label="Ảnh tiếp theo"
+              aria-label={tr('Ảnh tiếp theo')}
               onClick={(event) => {
                 event.stopPropagation()
                 moveLightbox(1)
@@ -1793,7 +1856,7 @@ function EventPhotoButton({ photo, index, onOpen }) {
     <button
       className="event-photo-button"
       type="button"
-      aria-label={`Xem ${photo.groupLabel.toLowerCase()} ${index + 1}`}
+      aria-label={tr('Xem {0} {1}', photo.groupLabel.toLowerCase(), index + 1)}
       style={{ '--photo-aspect': `${photo.width} / ${photo.height}` }}
       onClick={onOpen}
     >
@@ -1827,7 +1890,7 @@ function CarePage({ onNavigate }) {
                 </div>
                 <ProductImageFrame
                   src={site.care.image}
-                  alt="Hoa tai ngọc xanh được chụp cận chất liệu"
+                  alt={tr('Hoa tai ngọc xanh được chụp cận chất liệu')}
                   className="care-hero-image"
                   loading="eager"
                   sizes="(max-width: 860px) 100vw, 38vw"
@@ -1882,12 +1945,13 @@ function AboutPage({ onNavigate }) {
                     {!site.about.hideTitle && <h1>{site.about.title}</h1>}
                     <p>{site.about.intro.replaceAll('{name}', () => BRAND_NAME)}</p>
                     <button className="text-link" onClick={() => onNavigate('/concierge')}>
-                      {defaultsFor(site, 'about').cta} <ArrowRight className="motion-cue" size={16} />
+                      {localized(defaultsFor(sourceSite, 'about')).cta}{' '}
+                      <ArrowRight className="motion-cue" size={16} />
                     </button>
                   </div>
                   <ProductImageFrame
                     src={site.about.image}
-                    alt={`Chuỗi ngọc xanh phối mặt của ${BRAND_NAME}`}
+                    alt={tr('Chuỗi ngọc xanh phối mặt của {0}', BRAND_NAME)}
                     className="about-hero-image"
                     loading="eager"
                     sizes="(max-width: 860px) 100vw, 38vw"
@@ -1999,7 +2063,7 @@ function ProductDepthScene({ product, onExplore, onSelect }) {
               sizes="112px"
             />
             <span>
-              <small>{product.category}</small>
+              <small>{tr(product.category)}</small>
               <strong>{product.name}</strong>
               <Availability product={product} />
             </span>
@@ -2016,19 +2080,21 @@ function NotFoundPage({ onNavigate, unavailable }) {
     <section className="section not-found-page">
       <div className="section-heading reveal-up">
         <div>
-          <p className="section-kicker">Không tìm thấy</p>
-          <h1>{unavailable ? 'Sản phẩm không còn hiển thị' : 'Không tìm thấy trang này'}</h1>
+          <p className="section-kicker">{tr('Không tìm thấy')}</p>
+          <h1>{unavailable ? tr('Sản phẩm không còn hiển thị') : tr('Không tìm thấy trang này')}</h1>
         </div>
       </div>
       <p className="collection-note reveal-up">
-        Trang này không còn trong bộ sưu tập. Bạn có thể quay về trang chủ hoặc khám phá các thiết kế hiện có.
+        {tr(
+          'Trang này không còn trong bộ sưu tập. Bạn có thể quay về trang chủ hoặc khám phá các thiết kế hiện có.',
+        )}
       </p>
       <div className="section-cta-row">
         <button className="button primary" onClick={() => onNavigate('/')}>
-          Trang chủ
+          {tr('Trang chủ')}
         </button>
         <button className="button secondary" onClick={() => onNavigate('/collection')}>
-          Khám phá bộ sưu tập
+          {tr('Khám phá bộ sưu tập')}
         </button>
       </div>
     </section>
@@ -2087,14 +2153,30 @@ function Header({
       <button
         className="brand brand-image-link"
         onClick={() => onNavigate('/')}
-        aria-label={`${BRAND_NAME} home`}
+        aria-label={tr('{0} home', BRAND_NAME)}
       >
         <img className="brand-logo" src={BRAND_LOGO} alt="" aria-hidden="true" />
       </button>
-      <nav className="desktop-nav" aria-label="Chính">
+      <nav className="desktop-nav" aria-label={tr('Chính')}>
         {menuItems(false)}
       </nav>
       <div className="header-actions">
+        <label className="language-picker">
+          <Languages size={17} aria-hidden="true" />
+          <span>{language === 'zh' ? '中文' : language.toUpperCase()}</span>
+          <ChevronDown size={14} aria-hidden="true" />
+          <select
+            aria-label={tr('Ngôn ngữ')}
+            value={language}
+            onChange={(e) => changeLanguage(e.target.value)}
+          >
+            {languages.map(([id, name]) => (
+              <option key={id} value={id} lang={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
         {showSearch && (
           <>
             {searchOpen && (
@@ -2103,14 +2185,14 @@ function Header({
                 <input
                   autoFocus
                   value={query}
-                  aria-label="Tìm trong bộ sưu tập"
+                  aria-label={tr('Tìm trong bộ sưu tập')}
                   onChange={(event) => setQuery(event.target.value)}
                 />
               </label>
             )}
             <button
               className="icon-button"
-              aria-label={searchOpen ? 'Đóng tìm kiếm' : 'Mở tìm kiếm'}
+              aria-label={searchOpen ? tr('Đóng tìm kiếm') : tr('Mở tìm kiếm')}
               onClick={() => setSearchOpen((value) => !value)}
             >
               {searchOpen ? <X size={20} /> : <Search size={20} />}
@@ -2120,18 +2202,18 @@ function Header({
       </div>
       <button
         className="icon-button mobile-only menu-trigger"
-        aria-label="Mở menu"
+        aria-label={tr('Mở menu')}
         onClick={() => setMenuOpen(true)}
       >
         <Menu size={24} />
       </button>
       {menuOpen && (
-        <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
+        <div className="mobile-menu" role="dialog" aria-modal="true" aria-label={tr('Menu')}>
           <div className="mobile-menu-top">
             <span className="brand mobile-brand">
               <img className="brand-logo" src={BRAND_LOGO} alt={BRAND_NAME} />
             </span>
-            <button className="icon-button" aria-label="Đóng menu" onClick={() => setMenuOpen(false)}>
+            <button className="icon-button" aria-label={tr('Đóng menu')} onClick={() => setMenuOpen(false)}>
               <X size={22} />
             </button>
           </div>
@@ -2199,12 +2281,12 @@ function Collection({
       .filter((group) => group.items.length > 0)
   }, [categories, editorialLead?.id, isEditorialView, products])
   const collectionStats = [
-    ['Thiết kế', `${totalCount}`],
-    ['Hiển thị', `${products.length}`],
-    ['Bộ lọc', activeFilterCount ? `${activeFilterCount}` : 'Tất cả'],
-    ['Góc nhìn', 'Ảnh & video'],
+    [tr('Thiết kế'), `${totalCount}`],
+    [tr('Hiển thị'), `${products.length}`],
+    [tr('Bộ lọc'), activeFilterCount ? `${activeFilterCount}` : tr('Tất cả')],
+    [tr('Góc nhìn'), tr('Ảnh & video')],
   ]
-  const collectionTitle = isCategoryView ? selectedCategory : site.collection.title
+  const collectionTitle = isCategoryView ? tr(selectedCategory) : site.collection.title
   const collectionCopy = isCategoryView ? site.collection.category : site.collection.intro
   const categoryGuide = isCategoryView ? CATEGORY_GUIDES[selectedCategory] : null
 
@@ -2237,7 +2319,8 @@ function Collection({
               <div className="section-heading reveal-up">
                 <div>{!site.collection.hideTitle && <h1>{collectionTitle}</h1>}</div>
                 <button className="text-link" onClick={onClearSearch} disabled={!activeFilterCount}>
-                  {activeFilterCount ? 'Tất cả' : 'Toàn bộ'} <ArrowRight className="motion-cue" size={16} />
+                  {activeFilterCount ? tr('Tất cả') : tr('Toàn bộ')}{' '}
+                  <ArrowRight className="motion-cue" size={16} />
                 </button>
               </div>
               <p className="collection-note reveal-up">{collectionCopy}</p>
@@ -2245,7 +2328,7 @@ function Collection({
           ),
           counts: (
             <>
-              <div className="collection-summary reveal-up" aria-label="Tóm tắt bộ sưu tập">
+              <div className="collection-summary reveal-up" aria-label={tr('Tóm tắt bộ sưu tập')}>
                 {collectionStats.map(([label, value]) => (
                   <span key={label}>
                     <strong>{value}</strong>
@@ -2263,13 +2346,13 @@ function Collection({
                   <span>{filters.search}</span>
                   <input
                     value={query}
-                    aria-label="Tìm thiết kế trong bộ sưu tập"
+                    aria-label={tr('Tìm thiết kế trong bộ sưu tập')}
                     onChange={(event) => setQuery(event.target.value)}
                   />
                 </label>
                 <div
                   className={'filter-group' + (mobile('category') ? '' : ' phone-hide')}
-                  aria-label="Lọc theo dòng sản phẩm"
+                  aria-label={tr('Lọc theo dòng sản phẩm')}
                 >
                   <span className="filter-label">
                     <Filter size={16} />
@@ -2284,7 +2367,7 @@ function Collection({
                         onClick={() => setSelectedCategory(category)}
                         aria-current={category === selectedCategory ? 'page' : undefined}
                       >
-                        {category === ALL_FILTER ? 'Tất cả' : category}
+                        {category === ALL_FILTER ? tr('Tất cả') : tr(category)}
                       </button>
                     ))}
                   </div>
@@ -2306,7 +2389,7 @@ function Collection({
                   options={colors}
                   value={selectedColor}
                   onChange={setSelectedColor}
-                  allLabel="Tất cả"
+                  allLabel={tr('Tất cả')}
                 />
                 <FilterChipGroup
                   icon={<BadgeCheck size={16} />}
@@ -2315,7 +2398,7 @@ function Collection({
                   options={metals}
                   value={selectedMetal}
                   onChange={setSelectedMetal}
-                  allLabel="Tất cả"
+                  allLabel={tr('Tất cả')}
                 />
                 <FilterChipGroup
                   icon={<Sparkles size={16} />}
@@ -2324,12 +2407,12 @@ function Collection({
                   options={moods}
                   value={selectedMood}
                   onChange={setSelectedMood}
-                  allLabel="Tất cả"
+                  allLabel={tr('Tất cả')}
                 />
                 {showOriginFilter && (
                   <div
                     className={'filter-group' + (mobile('origin') ? '' : ' phone-hide')}
-                    aria-label="Lọc theo bộ sưu tập"
+                    aria-label={tr('Lọc theo bộ sưu tập')}
                   >
                     <span className="filter-label">
                       <MapPin size={16} />
@@ -2343,7 +2426,7 @@ function Collection({
                           className={origin === selectedOrigin ? 'filter-chip is-active' : 'filter-chip'}
                           onClick={() => setSelectedOrigin(origin)}
                         >
-                          {origin === ALL_FILTER ? 'Tất cả' : origin}
+                          {origin === ALL_FILTER ? tr('Tất cả') : tr(origin)}
                         </button>
                       ))}
                     </div>
@@ -2353,14 +2436,16 @@ function Collection({
                   <SlidersHorizontal size={16} />
                   <span>{filters.sort}</span>
                   <select value={sortMode} onChange={(event) => setSortMode(event.target.value)}>
-                    <option value="featured">Nổi bật</option>
-                    <option value="name">Tên A-Z</option>
-                    <option value="category">Dòng sản phẩm</option>
+                    <option value="featured">
+                      {language === 'vi' ? tr('Nổi bật') : tr('Thiết kế nổi bật')}
+                    </option>
+                    <option value="name">{tr('Tên A-Z')}</option>
+                    <option value="category">{tr('Dòng sản phẩm')}</option>
                   </select>
                 </label>
               </div>
               <p className="collection-result-count">
-                {products.length} / {totalCount} thiết kế
+                {tr('{0} / {1} thiết kế', products.length, totalCount)}
               </p>
             </>
           ),
@@ -2369,9 +2454,9 @@ function Collection({
             <>
               {products.length === 0 ? (
                 <div className="empty-state">
-                  <p>Chưa có thiết kế nào khớp với lựa chọn này.</p>
+                  <p>{tr('Chưa có thiết kế nào khớp với lựa chọn này.')}</p>
                   <button className="button secondary" onClick={onClearSearch}>
-                    Xem tất cả
+                    {tr('Xem tất cả')}
                   </button>
                 </div>
               ) : isEditorialView ? (
@@ -2420,9 +2505,9 @@ const visibleProductsKey = (items) => items.map((product) => product.id).join('|
 
 function CategoryGuide({ category, guide }) {
   return (
-    <aside className="category-guide reveal-up" aria-label={`Gợi ý chọn ${category.toLowerCase()}`}>
+    <aside className="category-guide reveal-up" aria-label={tr('Gợi ý chọn {0}', tr(category).toLowerCase())}>
       <div>
-        <p className="section-kicker">{category}</p>
+        <p className="section-kicker">{tr(category)}</p>
         <h2>{guide.title}</h2>
         <p>{guide.text}</p>
       </div>
@@ -2445,14 +2530,14 @@ function FilterChipGroup({
   options,
   value,
   onChange,
-  allLabel = 'Tất cả',
+  allLabel = tr('Tất cả'),
 }) {
   if (!options?.length) return null
 
   return (
     <div
       className={alwaysVisible ? 'filter-group' : 'filter-group compact-filter'}
-      aria-label={`Lọc theo ${label.toLowerCase()}`}
+      aria-label={tr('Lọc theo {0}', label.toLowerCase())}
     >
       <span className="filter-label">
         {icon}
@@ -2467,7 +2552,7 @@ function FilterChipGroup({
             onClick={() => onChange(option)}
             aria-pressed={option === value}
           >
-            {option === ALL_FILTER ? allLabel : option}
+            {option === ALL_FILTER ? allLabel : tr(option)}
           </button>
         ))}
       </div>
@@ -2489,7 +2574,7 @@ function FeaturedProductPanel({ product, onSelect }) {
         sizes="(max-width: 860px) 100vw, 58vw"
       />
       <span className="collection-feature-copy">
-        <small>{product.category}</small>
+        <small>{tr(product.category)}</small>
         <strong>{product.name}</strong>
         <Availability product={product} />
         <span>{product.shortDescription}</span>
@@ -2501,9 +2586,9 @@ function FeaturedProductPanel({ product, onSelect }) {
 
 function CategoryProductRow({ category, products, onSelect }) {
   return (
-    <section className="category-section" aria-label={category}>
+    <section className="category-section" aria-label={tr(category)}>
       <div className="category-section-heading">
-        <h2>{category}</h2>
+        <h2>{tr(category)}</h2>
         <span>{products.length}</span>
       </div>
       <div className="category-product-row">
@@ -2595,7 +2680,7 @@ function ProductCard({ product, active = false, onSelect, depthIndex = 0 }) {
         </span>
       </span>
       <span className="product-copy">
-        <span className="product-kicker">{product.category}</span>
+        <span className="product-kicker">{tr(product.category)}</span>
         <strong>{product.name}</strong>
         <Availability product={product} />
       </span>
@@ -2699,14 +2784,22 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
   const detailSections = [
     [labels.materials, product.materials],
     ...(product.priceNote ? [[labels.price, product.priceNote]] : []),
-    [labels.size, `${product.sizeNote}. ${product.availability}.`],
+    [
+      labels.size,
+      [product.sizeNote, product.availability]
+        .filter(Boolean)
+        .map((text) => (/[.!?。！？]$/.test(text) ? text : text + (language === 'zh' ? '。' : '.')))
+        .join(language === 'zh' ? '' : ' '),
+    ],
     [labels.meaning, product.meaning],
     [labels.inspection, product.inspection],
-    [labels.care, `${product.care} ${product.shippingNote}`],
+    [labels.care, [product.care, product.shippingNote].filter(Boolean).join(language === 'zh' ? '' : ' ')],
   ]
   const hasProductVideos = mediaStats.videoCount > 0
   const inquiryHref = getProductInquiryHref(product)
-  const mediaNoteCopy = hasProductVideos ? 'Xem bề mặt, độ bóng và dáng đeo.' : 'Có thể yêu cầu thêm góc cận.'
+  const mediaNoteCopy = hasProductVideos
+    ? tr('Xem bề mặt, độ bóng và dáng đeo.')
+    : tr('Có thể yêu cầu thêm góc cận.')
   const assuranceItems = [
     [Images, labels.views, mediaNoteCopy],
     [ClipboardCheck, labels.observe, product.inspection],
@@ -2718,7 +2811,7 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
   return (
     <section className="detail section" id="detail" ref={detailSectionRef}>
       <button className="back-link" onClick={onBack}>
-        <ChevronLeft size={16} /> Bộ sưu tập
+        <ChevronLeft size={16} /> {tr('Bộ sưu tập')}
       </button>
       <PageSections
         route="product"
@@ -2744,7 +2837,7 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
                         }
                         onClick={() => setActiveMediaIndex(index)}
                         aria-pressed={index === activeMediaIndex}
-                        aria-label={`${media.type === 'video' ? 'Xem video tự phát' : 'Xem trước hình'} ${product.name}: ${media.label}`}
+                        aria-label={`${media.type === 'video' ? tr('Xem video tự phát') : tr('Xem trước hình')} ${product.name}: ${media.label}`}
                         type="button"
                       >
                         <OptimizedImage
@@ -2766,10 +2859,10 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
                   <figure
                     className={`main-image main-media ${activeMedia.type === 'video' ? 'is-video' : ''}`}
                   >
-                    <div className="media-toolbar" aria-label="Góc nhìn sản phẩm">
+                    <div className="media-toolbar" aria-label={tr('Góc nhìn sản phẩm')}>
                       <span>
                         <Images size={15} />
-                        {mediaStats.imageCount} ảnh
+                        {tr('{0} ảnh', mediaStats.imageCount)}
                       </span>
                       {mediaStats.videoCount > 0 && (
                         <span>
@@ -2817,11 +2910,11 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
                   <p className="media-context">{activeMedia.description}</p>
                 </div>
                 <article className="detail-copy">
-                  <p className="detail-category">{product.category}</p>
+                  <p className="detail-category">{tr(product.category)}</p>
                   <h1 data-testid="detail-title">{product.name}</h1>
                   <Availability product={product} />
                   <p className="detail-intro">{product.fullDescription}</p>
-                  <div className="detail-facts" aria-label="Thông tin nhanh">
+                  <div className="detail-facts" aria-label={tr('Thông tin nhanh')}>
                     {detailFacts.map(([Icon, label, value]) => (
                       <span key={label}>
                         <Icon size={16} />
@@ -2949,7 +3042,7 @@ function MatchProductCard({ item, reason, signals = [], onSelect }) {
         <Availability product={item} />
         <em>{reason}</em>
         {signals.length > 0 && (
-          <span className="match-signal-row" aria-label="Lý do phối hợp">
+          <span className="match-signal-row" aria-label={tr('Lý do phối hợp')}>
             {signals.slice(0, 3).map((signal) => (
               <b key={`${item.id}-${signal.label}-${signal.value}`}>
                 {signal.label}: {signal.value}
@@ -3000,11 +3093,11 @@ function AssuranceProcess({ compact = false }) {
   return (
     <section
       className={`assurance-process reveal-stagger ${compact ? 'is-compact' : ''}`}
-      aria-label="Quy trình tư vấn và xác nhận"
+      aria-label={tr('Quy trình tư vấn và xác nhận')}
     >
       <div className="assurance-process-heading">
-        <p className="section-kicker">Quy trình tinh gọn</p>
-        <h2>Xem. Chọn. Xác nhận.</h2>
+        <p className="section-kicker">{tr('Quy trình tinh gọn')}</p>
+        <h2>{tr('Xem. Chọn. Xác nhận.')}</h2>
       </div>
       <div className="assurance-process-steps">
         {TRUST_PROCESS_STEPS.map(([number, title, text]) => (
@@ -3047,7 +3140,7 @@ function StoryBand() {
       >
         <OptimizedImage
           src={site.about.storyImage}
-          alt={`Cận cảnh trang sức ngọc của ${BRAND_NAME}`}
+          alt={tr('Cận cảnh trang sức ngọc của {0}', BRAND_NAME)}
           loading="lazy"
           width="1200"
           height="840"
@@ -3063,18 +3156,18 @@ function StoryBand() {
         data-parallax-rotate="0.1"
         data-parallax-rotate-axis="y"
       >
-        <p className="section-kicker">Câu chuyện & tuyển chọn</p>
+        <p className="section-kicker">{tr('Câu chuyện & tuyển chọn')}</p>
         <h2>{site.about.subtitle}</h2>
         <p>{site.about.text.replaceAll('{name}', () => BRAND_NAME)}</p>
         <div className="story-highlights">
           <p>
-            <span>Dòng</span> {site.about.range}
+            <span>{tr('Dòng')}</span> {site.about.range}
           </p>
           <p>
-            <span>Góc nhìn</span> {site.about.view}
+            <span>{tr('Góc nhìn')}</span> {site.about.view}
           </p>
           <p>
-            <span>Tư vấn</span> {site.about.consult}
+            <span>{tr('Tư vấn')}</span> {site.about.consult}
           </p>
         </div>
         <a className="button secondary" href={CONTACT_HREF} {...CONTACT_LINK_PROPS}>
@@ -3087,12 +3180,12 @@ function StoryBand() {
 
 function ContactBand() {
   const contactCards = [
-    [MapPin, 'Dòng sản phẩm', contact.regions, null],
-    [Mail, 'Email', contact.email, `mailto:${contact.email}`],
-    ...(contact.phone ? [[Phone, 'Điện thoại', contact.phone, `tel:${contact.phone}`]] : []),
-    ...(contact.zalo ? [[MessageCircle, 'Tư vấn riêng', 'Zalo', contact.zalo]] : []),
+    [MapPin, tr('Dòng sản phẩm'), contact.regions, null],
+    [Mail, tr('Email'), contact.email, `mailto:${contact.email}`],
+    ...(contact.phone ? [[Phone, tr('Điện thoại'), contact.phone, `tel:${contact.phone}`]] : []),
+    ...(contact.zalo ? [[MessageCircle, tr('Tư vấn riêng'), 'Zalo', contact.zalo]] : []),
     ...(site.whatsapp ? [[MessageCircle, 'WhatsApp', 'WhatsApp', site.whatsapp]] : []),
-    [Clock3, 'Giờ làm việc', contact.hours, null],
+    [Clock3, tr('Giờ làm việc'), contact.hours, null],
   ]
   const consultationSteps = contactPage.steps.map((item) => item.text)
 

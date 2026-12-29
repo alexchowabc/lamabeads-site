@@ -1,0 +1,55 @@
+import dictionary from '../content/translations.json' with { type: 'json' }
+
+export const languages = [
+  ['vi', 'Tiếng Việt'],
+  ['en', 'English'],
+  ['zh', '简体中文'],
+]
+export const languageCode = (code) => (languages.some(([id]) => id === code) ? code : 'vi')
+export const languageTag = { vi: 'vi-VN', en: 'en-US', zh: 'zh-CN' }
+export const original = (text) => (Object.hasOwn(dictionary, text) ? dictionary[text] : ['', ''])
+export const builtins = Object.keys(dictionary)
+
+export function translator(site, code) {
+  const index = ['en', 'zh'].indexOf(code)
+  const edits = new Map((site.translations || []).map(([source, en, zh]) => [source, [en, zh]]))
+  return (source, ...args) => {
+    if (!source || typeof source !== 'string') return source
+    let text = source
+    if (index !== -1) {
+      const value = edits.get(source)?.[index]?.trim() || original(source)[index]
+      if (value && placeholders(value) === placeholders(source)) text = value
+      if (code === 'en' && args[0] === 1 && !edits.has(source)) {
+        text = text.replace(
+          /(photos|videos|events|moments)( in the light|\.?)$/,
+          (_, noun, end) => noun.slice(0, -1) + end,
+        )
+      }
+    }
+    return args.length ? text.replace(/\{(\d+)\}/g, (token, n) => args[n] ?? token) : text
+  }
+}
+export const placeholders = (value) => (value.match(/\{(?:name|\d+)\}/g) || []).sort().join(' ')
+
+// Only human-readable fields can be translated. Keep links, media, IDs and matching keys intact.
+const fields = new Set(
+  'name label title intro text subtitle description cta featured seoTitle seoDescription category subcategory regions hours all trustLabel trustTitle browse listLabel step1 step2 step3 stepLabel stepTitle back message related range view consult footer heading alt shortDescription fullDescription materials meaning care highlights inspection origin availability priceNote sizeNote shippingNote duration color metal mood occasion weight points children options subject greeting request shortTitle detailTitle indexTitle eyebrow location date month detailLead indexLead galleryTitle galleryDescription sourceLabel groupLabel vi'.split(
+    ' ',
+  ),
+)
+export function mapCopy(value, visit, key = '', parent = '') {
+  if (Array.isArray(value)) return value.map((v) => mapCopy(v, visit, key, parent))
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [
+        k,
+        ['translations', 'statusFilters', 'aliases'].includes(k) ? v : mapCopy(v, visit, k, key),
+      ]),
+    )
+  }
+  return typeof value === 'string' && (fields.has(key) || parent === 'filters' || parent === 'labels')
+    ? visit(value, key)
+    : value
+}
+export const defaultPhoto = (alt) =>
+  alt?.startsWith('Khoảnh khắc sự kiện Châu Ngọc Phúc tại Hà Nội tháng 1/2026 - ')

@@ -1,16 +1,16 @@
 import { mediaUrl } from './website.js'
-import { previewProducts } from './content.js'
+import { previewProducts, localized } from './content.js'
 import productContent from '../content/products.json' with { type: 'json' }
 
 const asset = (path) => (globalThis.window?.cnpPublished ? mediaUrl(path) : path)
 const imageAsset = (name) => asset(`/assets/product-gallery/images/cnp-products/${name}`)
 const videoAsset = (name) => asset(`/assets/product-gallery/videos/cnp-products/${name}`)
 
-const defaultVideo = {
+const defaultVideo = localized({
   label: 'Góc ánh sáng',
   duration: 'Tự phát nhẹ',
   description: 'Xem sắc ngọc và độ bóng dưới ánh sáng mềm.',
-}
+})
 
 const defaultProfile = {
   color: 'ngọc',
@@ -42,16 +42,21 @@ const normalizeProduct = (product) => {
     : [product.previewImage].filter(Boolean)
   const previewImage = product.previewImage || galleryImages[0]
 
+  const { category, subcategory, origin, profile, ...copy } = product
+  const translated = localized(copy)
   return {
-    ...product,
+    ...translated,
+    category,
+    subcategory,
+    origin,
     previewImage: imageAsset(previewImage),
     galleryImages: galleryImages.map(imageAsset),
-    videos: (product.videos || []).map((video) =>
+    videos: (translated.videos || []).map((video) =>
       normalizeVideo(video, { ...product, previewImage, galleryImages }),
     ),
-    highlights: product.highlights || [],
+    highlights: translated.highlights || [],
     relatedIds: product.relatedIds || [],
-    profile: normalizeProfile(product.profile),
+    profile: normalizeProfile(profile),
   }
 }
 
