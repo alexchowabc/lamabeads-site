@@ -12,7 +12,7 @@ const preview =
 
 export const sourceSite = preview?.site ?? savedSite
 export const tr = translator(sourceSite, language)
-export const localized = (value) => (language === 'vi' ? value : mapCopy(value, (text) => tr(text)))
+export const localized = (value) => (language === 'vi' ? value : mapCopy(value, (text) => tr(text), language))
 export const site = localized(sourceSite)
 export const previewProducts = preview?.products
 export const previewEvents = preview?.events

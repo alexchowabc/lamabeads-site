@@ -1,5 +1,5 @@
 import { language } from './language.js'
-import { defaultPhoto } from './translations.js'
+import { defaultPhoto, localOverrides } from './translations.js'
 import hanoi from './events/hanoiJan2026.js'
 import { sourceSite as site, previewEvents, localized, tr } from './content.js'
 
@@ -13,7 +13,7 @@ export const events = (previewEvents ?? site.events ?? [hanoi])
     const event = localized(raw)
     if (language !== 'vi')
       event.photos.forEach((photo, i) => {
-        if (defaultPhoto(raw.photos[i].alt))
+        if (defaultPhoto(raw.photos[i].alt) && !localOverrides(raw.photos[i], language).alt)
           photo.alt = tr('{0} · Ảnh {1}', [event.title, photo.groupLabel].filter(Boolean).join(' · '), i + 1)
       })
     const photo = (id) => event.photos.find((item) => item.id === id)

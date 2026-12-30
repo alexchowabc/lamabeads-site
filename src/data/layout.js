@@ -52,8 +52,8 @@ const TRUST_VALUES = [
     description: 'Ảnh cận trước khi gửi.',
   },
 ]
-export const slugifyVietnamese = (value = '') =>
-  value
+export const slugifyVietnamese = (value = '') => {
+  const slug = value
     .toString()
     .trim()
     .normalize('NFD')
@@ -63,6 +63,10 @@ export const slugifyVietnamese = (value = '') =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
+  if (slug || !/\p{Script=Han}/u.test(value)) return slug
+  // Keep existing addresses. Chinese-only names also need a stable ASCII path.
+  return 'c-' + Array.from(value.trim(), (c) => c.codePointAt(0).toString(36)).join('-')
+}
 
 export const templates = {
   home: ['intro', 'featured', 'trust'],

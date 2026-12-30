@@ -55,15 +55,41 @@ const fields = new Set(
     ' ',
   ),
 )
-export function mapCopy(value, visit, key = '', parent = '') {
-  if (Array.isArray(value)) return value.map((v) => mapCopy(v, visit, key, parent))
+// Optional fields may not have a Vietnamese phrase to use as a dictionary key.
+// Only allow display strings, never URLs, identifiers, or data used for matching.
+const optionalFields = [
+  'seoTitle',
+  'seoDescription',
+  'alt',
+  'heading',
+  'cta',
+  'duration',
+  'description',
+  'intro',
+  'subtitle',
+]
+export function localOverrides(item, code) {
+  const overrides = item?.localizedFields?.[code]
+  if (!overrides || !translationColumns.includes(code)) return {}
+  return Object.fromEntries(
+    optionalFields
+      .filter((key) => typeof overrides[key] === 'string' && overrides[key].trim())
+      .map((key) => [key, overrides[key]]),
+  )
+}
+
+export function mapCopy(value, visit, code, key = '', parent = '') {
+  if (Array.isArray(value)) return value.map((v) => mapCopy(v, visit, code, key, parent))
   if (value && typeof value === 'object') {
-    return Object.fromEntries(
+    const result = Object.fromEntries(
       Object.entries(value).map(([k, v]) => [
         k,
-        ['translations', 'statusFilters', 'aliases'].includes(k) ? v : mapCopy(v, visit, k, key),
+        ['translations', 'statusFilters', 'aliases', 'localizedFields'].includes(k)
+          ? v
+          : mapCopy(v, visit, code, k, key),
       ]),
     )
+    return code && value.localizedFields ? Object.assign(result, localOverrides(value, code)) : result
   }
   return typeof value === 'string' && (fields.has(key) || parent === 'filters' || parent === 'labels')
     ? visit(value, key)
