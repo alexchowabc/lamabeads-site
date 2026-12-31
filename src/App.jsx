@@ -1,3 +1,4 @@
+import { StudioRegion, StudioStyles } from './Studio.jsx'
 import { colourGroups, colourLabel, moodKey, searchIndex, searchKey } from './data/catalogue'
 import { statusesFor } from './data/statuses'
 import {
@@ -1230,38 +1231,45 @@ function App() {
 
   return (
     <>
-      <div className={appearance.motion === 'calm' ? 'app-shell' : 'app-shell js-animate'} ref={pageRef}>
-        <Header
-          query={query}
-          setQuery={setQuery}
-          searchOpen={searchOpen}
-          setSearchOpen={setSearchOpen}
-          menuOpen={menuOpen}
-          setMenuOpen={setMenuOpen}
-          onLanguage={(code) => {
-            if (route.name === 'collection') {
-              try {
-                sessionStorage.setItem(
-                  filterKey,
-                  JSON.stringify({
-                    path: getRoutePath(route),
-                    query,
-                    subgroup,
-                    selectedOrigin,
-                    selectedColor,
-                    selectedMetal,
-                    selectedMood,
-                    sortMode,
-                  }),
-                )
-              } catch {}
-            }
-            changeLanguage(code)
-          }}
-          onNavigate={navigate}
-          showSearch={route.name === 'collection'}
-          currentRoute={route.name === 'events' ? 'event' : route.name}
-        />
+      <StudioStyles />
+      <div
+        data-page={appearance.studio ? ({ events: 'event', event: 'eventDetail' }[route.name] || route.name) : undefined}
+        className={appearance.motion === 'calm' ? 'app-shell' : 'app-shell js-animate'}
+        ref={pageRef}
+      >
+        <StudioRegion route="header">
+          <Header
+            query={query}
+            setQuery={setQuery}
+            searchOpen={searchOpen}
+            setSearchOpen={setSearchOpen}
+            menuOpen={menuOpen}
+            setMenuOpen={setMenuOpen}
+            onLanguage={(code) => {
+              if (route.name === 'collection') {
+                try {
+                  sessionStorage.setItem(
+                    filterKey,
+                    JSON.stringify({
+                      path: getRoutePath(route),
+                      query,
+                      subgroup,
+                      selectedOrigin,
+                      selectedColor,
+                      selectedMetal,
+                      selectedMood,
+                      sortMode,
+                    }),
+                  )
+                } catch {}
+              }
+              changeLanguage(code)
+            }}
+            onNavigate={navigate}
+            showSearch={route.name === 'collection'}
+            currentRoute={route.name === 'events' ? 'event' : route.name}
+          />
+        </StudioRegion>
         <div className="route-progress" aria-hidden="true" ref={routeProgressRef}>
           <span />
         </div>
@@ -1303,7 +1311,9 @@ function App() {
           ) : route.name === 'events' ? (
             <EventsPage events={events} onSelect={openEvent} />
           ) : route.name === 'event' ? (
-            <EventPage event={selectedEvent} onBack={() => navigate('/event')} />
+            <StudioRegion route="eventDetail">
+              <EventPage event={selectedEvent} onBack={() => navigate('/event')} />
+            </StudioRegion>
           ) : route.name === 'care' ? (
             <CarePage onNavigate={navigate} />
           ) : route.name === 'about' ? (
@@ -1321,7 +1331,9 @@ function App() {
             <NotFoundPage onNavigate={navigate} unavailable={route.unavailable} />
           )}
         </main>
-        <Footer onNavigate={navigate} />
+        <StudioRegion route="footer">
+          <Footer onNavigate={navigate} />
+        </StudioRegion>
       </div>
     </>
   )
@@ -2894,6 +2906,7 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
       </button>
       <PageSections
         route="product"
+        product={product}
         slots={{
           details: (
             <>

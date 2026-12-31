@@ -84,7 +84,7 @@ export function mapCopy(value, visit, code, key = '', parent = '') {
     const result = Object.fromEntries(
       Object.entries(value).map(([k, v]) => [
         k,
-        ['translations', 'statusFilters', 'aliases', 'localizedFields'].includes(k)
+        ['appearance', 'translations', 'statusFilters', 'aliases', 'localizedFields'].includes(k)
           ? v
           : mapCopy(v, visit, code, k, key),
       ]),

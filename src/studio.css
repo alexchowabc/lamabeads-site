@@ -1,0 +1,74 @@
+.ds-group,
+.ds-products,
+.ds-products a {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.ds-group {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ds-group > * {
+  min-width: 0;
+}
+.ds-heading,
+.ds-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.ds-heading {
+  font: 400 clamp(2rem, 5vw, 5rem)/1.1 var(--display);
+}
+.ds-text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.ds-menu,
+.ds-categories {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.ds-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  justify-self: start;
+  padding: 0.9rem 1.6rem;
+  background: var(--ink);
+  color: var(--canvas);
+  text-decoration: none;
+}
+.ds-line {
+  border: none;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+.ds-image,
+.ds-video,
+.ds-products img {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.ds-products {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ds-products a {
+  align-content: start;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.ds-products img {
+  aspect-ratio: 4/5;
+}
+@media (max-width: 700px) {
+  .ds-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -17,13 +17,17 @@ const messages = {
 }
 const [loading, problem, retry] = messages[language]
 
+// Design documents retain their local library references for validation.
+// The studio resolves each approved asset at render time.
+function toPublic(key, value) {
+  if (key === 'source' && (this.type === 'image' || this.type === 'video')) return value
+  return typeof value === 'string' && value.startsWith('/assets/') ? mediaUrl(value) : value
+}
+
 async function readLive() {
   if (import.meta.env.MODE === 'dashboard') {
     const catalog = document.getElementById('published-catalog')
-    if (catalog)
-      window.cnpPublished = JSON.parse(catalog.textContent, (_, v) =>
-        typeof v === 'string' && v.startsWith('/assets/') ? mediaUrl(v) : v,
-      )
+    if (catalog) window.cnpPublished = JSON.parse(catalog.textContent, toPublic)
     return
   }
   if (import.meta.env.DEV) return
@@ -49,7 +53,6 @@ async function readLive() {
     const routes = new Set(document.querySelector('meta[name="cnp-routes"]')?.content.split(' '))
     data.dynamic = (data.dynamic || []).filter((path) => !routes.has(path))
     const { site, events } = data
-    const toPublic = (_, v) => (typeof v === 'string' && v.startsWith('/assets/') ? mediaUrl(v) : v)
     window.cnpPublished = {
       ...data,
       staticRoutes: routes,

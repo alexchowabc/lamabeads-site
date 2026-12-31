@@ -1,3 +1,4 @@
+import { studioError } from './studio.js'
 // Only data from this small allowlist can become a CSS value. Missing settings
 // mean the original design, including for releases from before the editor.
 export const palettes = {
@@ -22,7 +23,8 @@ export function validLook(value) {
     (value !== null &&
       typeof value === 'object' &&
       !Array.isArray(value) &&
-      Object.keys(value).length === Object.keys(originalLook).length &&
+      Object.keys(value).every((k) => k === 'studio' || Object.hasOwn(originalLook, k)) &&
+      (!Object.hasOwn(value, 'studio') || !studioError(value.studio)) &&
       Object.keys(palettes.lavender).every(
         (k) => typeof value[k] === 'string' && /^#[a-f\d]{6}$/i.test(value[k]),
       ) &&
@@ -30,7 +32,9 @@ export function validLook(value) {
   )
 }
 export const lookOf = (site) => (validLook(site.appearance) && site.appearance) || originalLook
-export const sameLook = (a, b) => Object.keys(originalLook).every((k) => a[k] === b[k])
+export const sameLook = (a, b) =>
+  Object.keys(originalLook).every((k) => a[k] === b[k]) &&
+  JSON.stringify(a.studio) === JSON.stringify(b.studio)
 export function withLook(site, look) {
   const next = { ...site }
   if (sameLook(look, originalLook)) delete next.appearance

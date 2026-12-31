@@ -1,3 +1,4 @@
+import { StudioRegion } from './Studio.jsx'
 import { localizedPath } from './data/language'
 import { publicPath, resolveDestination } from './data/website'
 import { products } from './data/products'
@@ -26,8 +27,8 @@ function Content({ item, nested = false }) {
   )
 }
 
-export function PageSections({ route, slots }) {
-  return sectionsFor(site, route).map((item) => {
+export function PageSections({ route, slots, product }) {
+  function render(item) {
     if (item.hidden) return null
     const children = (item.children ?? []).filter((c) => !c.hidden)
     return (
@@ -53,7 +54,9 @@ export function PageSections({ route, slots }) {
         )}
       </Fragment>
     )
-  })
+  }
+  const entries = sectionsFor(site, route).map((item) => [item.id, render(item)])
+  return <StudioRegion route={route} entries={entries} product={product} />
 }
 export function CustomPage({ route }) {
   const page = site[route]
