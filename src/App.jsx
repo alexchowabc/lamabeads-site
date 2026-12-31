@@ -48,6 +48,12 @@ import { brand, contact } from './data/brand'
 import { events, featuredEvent, getEventBySlug, getEventPath } from './data/events'
 import { featuredProduct, productProfiles, products, rawProducts } from './data/products'
 
+import { applyLook, lookOf } from './appearance'
+import './appearance.css'
+
+const appearance = lookOf(sourceSite)
+applyLook(document.documentElement, appearance)
+
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
 const home = localized(defaultsFor(sourceSite, 'home'))
@@ -135,7 +141,7 @@ const uniqueProfileValues = (items, selector, { exclude = [] } = {}) => {
   ).sort(collator.compare)
 }
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const prefersReducedMotion = () => appearance.motion === 'calm' || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 const getMediaKey = (media) => `${media.type}:${media.src}`
 
@@ -1224,7 +1230,7 @@ function App() {
 
   return (
     <>
-      <div className="app-shell js-animate" ref={pageRef}>
+      <div className={appearance.motion === 'calm' ? 'app-shell' : 'app-shell js-animate'} ref={pageRef}>
         <Header
           query={query}
           setQuery={setQuery}
@@ -2028,7 +2034,7 @@ function ProductDepthScene({ product, onExplore, onSelect }) {
   useEffect(() => {
     const root = sceneRef.current
     const video = videoRef.current
-    if (!root || !video || prefersReducedMotion()) return
+    if (!root || !video || appearance.homeLayout === 'split' || prefersReducedMotion()) return
 
     const getProgress = () => {
       const rect = root.getBoundingClientRect()
