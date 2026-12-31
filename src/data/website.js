@@ -77,7 +77,7 @@ export function mediaUrl(path) {
 
 // New paths do not have a static GitHub Pages entry until the next storefront build.
 export function publicPath(path) {
-  return globalThis.window?.cnpPublished?.dynamic?.includes(path)
-    ? '/?view=' + encodeURIComponent(path)
-    : path
+  const live = globalThis.window?.cnpPublished
+  if (live?.dynamic?.includes(path)) return '/?view=' + encodeURIComponent(path)
+  return live?.staticRoutes?.has(path) && path !== '/' ? path + '/' : path
 }

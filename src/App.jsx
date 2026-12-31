@@ -1,3 +1,4 @@
+import { colourGroups, colourLabel, moodKey, searchIndex, searchKey } from './data/catalogue'
 import { statusesFor } from './data/statuses'
 import {
   publicPath,
@@ -45,7 +46,7 @@ import { language, chinese, changeLanguage, localizedPath, hostedShop } from './
 import { languages, languageTag } from './data/translations'
 import { brand, contact } from './data/brand'
 import { events, featuredEvent, getEventBySlug, getEventPath } from './data/events'
-import { featuredProduct, productProfiles, products } from './data/products'
+import { featuredProduct, productProfiles, products, rawProducts } from './data/products'
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
@@ -564,7 +565,19 @@ const updateDocumentSeo = (route, product, event) => {
     icon.removeAttribute('type')
     document.head.append(icon)
   }
-  const canonicalHref = `${hostedShop ? location.origin : SITE_URL}${localizedPath(publicPath(getRoutePath(route)))}`
+  const canonicalUrl = new URL(
+    localizedPath(publicPath(getRoutePath(route))),
+    hostedShop ? location.origin : SITE_URL,
+  )
+  if (language === 'vi') canonicalUrl.searchParams.delete('lang')
+  const canonicalHref = canonicalUrl.href
+  const hidden = site.menu.some((m) => m.route === route.name && m.visible === false)
+  setOptionalMetaTag(
+    'meta[name="robots"]',
+    'name',
+    'robots',
+    route.name === 'notfound' || hidden ? 'noindex' : '',
+  )
   const imageHref = toAbsoluteUrl(seo.image)
   let canonical = document.head.querySelector('link[rel="canonical"]')
 
@@ -661,23 +674,33 @@ const formatMediaCount = (mediaItems) => {
     .join(' · ')
 }
 
-const getSearchText = (product) =>
-  [
-    product.id,
-    product.name,
-    tr(product.category),
-    tr(product.subcategory),
-    tr(product.origin),
-    product.category,
-    product.subcategory || '',
-    product.origin,
-    product.meaning,
-    product.materials,
-    product.shortDescription,
-    ...(product.highlights || []),
-  ]
-    .join(' ')
-    .toLowerCase()
+const searchable = searchIndex(sourceSite, rawProducts)
+const colours = new Map(products.map((p) => [p.id, colourGroups(p.profile.color)]))
+
+// Pass filters only to the next language reload in this tab, not to shared links.
+const filterKey = 'cnp-language-filters'
+function restoreFilters() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(filterKey))
+    sessionStorage.removeItem(filterKey)
+    if (saved?.path === getRoutePath(parseRoute())) return saved
+  } catch {}
+  return {}
+}
+
+function ShopLink({ to, onClick, ...props }) {
+  return (
+    <a
+      {...props}
+      href={localizedPath(publicPath(to))}
+      onClick={(event) => {
+        if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+        event.preventDefault()
+        onClick(event)
+      }}
+    />
+  )
+}
 
 const sortProductList = (items, sortMode) => {
   const sorted = [...items]
@@ -971,19 +994,20 @@ function usePointerTilt({ intensity = 14, lift = 6 } = {}) {
 
 function App() {
   const [route, setRoute] = useState(() => parseRoute())
-  const [query, setQuery] = useState('')
+  const [saved] = useState(restoreFilters)
+  const [query, setQuery] = useState(saved.query || '')
   const [searchOpen, setSearchOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState(() => {
     const initialRoute = parseRoute()
     return initialRoute.name === 'collection' ? initialRoute.category || ALL_FILTER : ALL_FILTER
   })
-  const [subgroup, setSubgroup] = useState(ALL_FILTER)
-  const [selectedOrigin, setSelectedOrigin] = useState(ALL_FILTER)
-  const [selectedColor, setSelectedColor] = useState(ALL_FILTER)
-  const [selectedMetal, setSelectedMetal] = useState(ALL_FILTER)
-  const [selectedMood, setSelectedMood] = useState(ALL_FILTER)
-  const [sortMode, setSortMode] = useState('featured')
+  const [subgroup, setSubgroup] = useState(saved.subgroup || ALL_FILTER)
+  const [selectedOrigin, setSelectedOrigin] = useState(saved.selectedOrigin || ALL_FILTER)
+  const [selectedColor, setSelectedColor] = useState(saved.selectedColor || ALL_FILTER)
+  const [selectedMetal, setSelectedMetal] = useState(saved.selectedMetal || ALL_FILTER)
+  const [selectedMood, setSelectedMood] = useState(saved.selectedMood || ALL_FILTER)
+  const [sortMode, setSortMode] = useState(saved.sortMode || 'featured')
   const deferredQuery = useDeferredValue(query)
   const pageRef = useRef(null)
   const mainRef = useRef(null)
@@ -992,17 +1016,15 @@ function App() {
   const openProduct = useCallback((product) => {
     if (!product?.id) return
     const targetPath = createPath(`/product/${product.id}`)
-    if (targetPath !== window.location.pathname || window.location.search.includes('view=')) {
-      window.history.pushState({}, '', localizedPath(publicPath(targetPath)))
-    }
+    const href = localizedPath(publicPath(targetPath))
+    if (href !== location.pathname + location.search) window.history.pushState({}, '', href)
     setRoute(parseRoute(targetPath))
   }, [])
 
   const navigate = useCallback((path) => {
     const targetPath = createPath(path)
-    if (targetPath !== window.location.pathname || window.location.search.includes('view=')) {
-      window.history.pushState({}, '', localizedPath(publicPath(targetPath)))
-    }
+    const href = localizedPath(publicPath(targetPath))
+    if (href !== location.pathname + location.search) window.history.pushState({}, '', href)
     setMenuOpen(false)
     setRoute(parseRoute(targetPath))
   }, [])
@@ -1028,10 +1050,7 @@ function App() {
     () => [ALL_FILTER, ...Array.from(new Set(products.map((product) => product.origin)))],
     [],
   )
-  const colorOptions = useMemo(
-    () => [ALL_FILTER, ...uniqueProfileValues(products, (profile) => profile.color)],
-    [],
-  )
+  const colorOptions = useMemo(() => [ALL_FILTER, ...new Set([...colours.values()].flat())], [])
   const metalOptions = useMemo(
     () => [
       ALL_FILTER,
@@ -1040,30 +1059,32 @@ function App() {
     [],
   )
   const moodOptions = useMemo(
-    () => [ALL_FILTER, ...uniqueProfileValues(products, (profile) => profile.mood)],
+    () => [ALL_FILTER, ...uniqueProfileValues(products, (profile) => profile.mood.map(moodKey))],
     [],
   )
 
   useEffect(() => {
     if (route.name !== 'collection') return
-    setSubgroup(ALL_FILTER)
     const routeCategory = route.category || ALL_FILTER
-    setSelectedCategory((current) => (current === routeCategory ? current : routeCategory))
-  }, [route.name, route.category])
+    if (selectedCategory !== routeCategory) {
+      setSelectedCategory(routeCategory)
+      setSubgroup(ALL_FILTER)
+    }
+  }, [route.name, route.category, selectedCategory])
 
   const filteredProducts = useMemo(() => {
-    const term = deferredQuery.trim().toLowerCase()
+    const term = searchKey(deferredQuery)
     const matched = products.filter((product) => {
       const profile = getProductProfile(product)
 
       return (
-        (!term || getSearchText(product).includes(term)) &&
+        (!term || searchable.get(product.id).includes(term)) &&
         (selectedCategory === ALL_FILTER || product.category === selectedCategory) &&
         (subgroup === ALL_FILTER || product.subcategory === subgroup) &&
         (selectedOrigin === ALL_FILTER || product.origin === selectedOrigin) &&
-        (selectedColor === ALL_FILTER || profile.color === selectedColor) &&
+        (selectedColor === ALL_FILTER || colours.get(product.id).includes(selectedColor)) &&
         (selectedMetal === ALL_FILTER || profile.metal === selectedMetal) &&
-        (selectedMood === ALL_FILTER || profile.mood.includes(selectedMood))
+        (selectedMood === ALL_FILTER || profile.mood.some((m) => moodKey(m) === selectedMood))
       )
     })
     return sortProductList(matched, sortMode)
@@ -1211,6 +1232,26 @@ function App() {
           setSearchOpen={setSearchOpen}
           menuOpen={menuOpen}
           setMenuOpen={setMenuOpen}
+          onLanguage={(code) => {
+            if (route.name === 'collection') {
+              try {
+                sessionStorage.setItem(
+                  filterKey,
+                  JSON.stringify({
+                    path: getRoutePath(route),
+                    query,
+                    subgroup,
+                    selectedOrigin,
+                    selectedColor,
+                    selectedMetal,
+                    selectedMood,
+                    sortMode,
+                  }),
+                )
+              } catch {}
+            }
+            changeLanguage(code)
+          }}
           onNavigate={navigate}
           showSearch={route.name === 'collection'}
           currentRoute={route.name === 'events' ? 'event' : route.name}
@@ -1317,19 +1358,19 @@ function HomeSignature({ products, onExplore, onSelect }) {
     <section className="home-signature section">
       <div className="home-signature-heading reveal-up">
         <h2>{site.home.featured}</h2>
-        <button className="text-link collection-link" onClick={onExplore}>
+        <ShopLink to="/collection" className="text-link collection-link" onClick={onExplore}>
           {home.all}
           <ArrowRight className="motion-cue" size={16} />
-        </button>
+        </ShopLink>
       </div>
       <div className="signature-rail reveal-stagger" aria-label={home.featured}>
         {products.map((product, index) => (
-          <button
+          <ShopLink
+            to={'/product/' + product.id}
             className={`signature-card ${index === 0 ? 'is-large' : ''}`}
             key={product.id}
             onClick={() => onSelect(product)}
             data-testid={`signature-card-${product.id}`}
-            type="button"
           >
             <ProductImageFrame
               src={product.previewImage}
@@ -1342,7 +1383,7 @@ function HomeSignature({ products, onExplore, onSelect }) {
               <strong>{product.name}</strong>
               <Availability product={product} />
             </span>
-          </button>
+          </ShopLink>
         ))}
       </div>
     </section>
@@ -1416,9 +1457,13 @@ function ConciergePage({ onNavigate }) {
                     <a className="button primary" href={getProductInquiryHref(null, selectedPreferences)}>
                       {concierge.cta} <ContactIcon size={18} />
                     </a>
-                    <button className="text-link" onClick={() => onNavigate('/collection')}>
+                    <ShopLink
+                      to="/collection"
+                      className="text-link"
+                      onClick={() => onNavigate('/collection')}
+                    >
                       {concierge.browse} <ArrowRight className="motion-cue" size={16} />
-                    </button>
+                    </ShopLink>
                   </div>
                 </div>
                 <div className="consult-panel" aria-label={tr('Gợi ý thông tin tư vấn')}>
@@ -1522,9 +1567,9 @@ function EventsPage({ events: eventItems, onSelect }) {
                 </div>
 
                 {featured && coverPhoto && (
-                  <button
+                  <ShopLink
+                    to={getEventPath(featured)}
                     className="events-feature-card parallax-layer"
-                    type="button"
                     aria-label={tr('Xem {0}', featured.shortTitle || featured.title)}
                     onClick={() => onSelect(featured)}
                   >
@@ -1542,7 +1587,7 @@ function EventsPage({ events: eventItems, onSelect }) {
                       <strong>{featured.shortTitle || featured.title}</strong>
                       <ArrowRight className="motion-cue" size={18} />
                     </span>
-                  </button>
+                  </ShopLink>
                 )}
               </div>
             </>
@@ -1559,9 +1604,9 @@ function EventsPage({ events: eventItems, onSelect }) {
                     const photo = event.coverPhoto || event.previewPhotos?.[0]
 
                     return (
-                      <button
+                      <ShopLink
+                        to={getEventPath(event)}
                         className="event-list-card"
-                        type="button"
                         key={event.slug}
                         onClick={() => onSelect(event)}
                       >
@@ -1585,7 +1630,7 @@ function EventsPage({ events: eventItems, onSelect }) {
                           <em>{tr('{0} ảnh', event.totalPhotos)}</em>
                         </span>
                         <ArrowRight className="motion-cue" size={18} />
-                      </button>
+                      </ShopLink>
                     )
                   })}
                 </div>
@@ -1885,9 +1930,13 @@ function CarePage({ onNavigate }) {
                 <div>
                   {!site.care.hideTitle && <h1>{site.care.title}</h1>}
                   <p>{site.care.intro}</p>
-                  <button className="button secondary" onClick={() => onNavigate('/concierge')}>
+                  <ShopLink
+                    to="/concierge"
+                    className="button secondary"
+                    onClick={() => onNavigate('/concierge')}
+                  >
                     {care.cta}
-                  </button>
+                  </ShopLink>
                 </div>
                 <ProductImageFrame
                   src={site.care.image}
@@ -1945,10 +1994,10 @@ function AboutPage({ onNavigate }) {
                   <div>
                     {!site.about.hideTitle && <h1>{site.about.title}</h1>}
                     <p>{site.about.intro.replaceAll('{name}', () => BRAND_NAME)}</p>
-                    <button className="text-link" onClick={() => onNavigate('/concierge')}>
+                    <ShopLink to="/concierge" className="text-link" onClick={() => onNavigate('/concierge')}>
                       {localized(defaultsFor(sourceSite, 'about')).cta}{' '}
                       <ArrowRight className="motion-cue" size={16} />
-                    </button>
+                    </ShopLink>
                   </div>
                   <ProductImageFrame
                     src={site.about.image}
@@ -2050,13 +2099,17 @@ function ProductDepthScene({ product, onExplore, onSelect }) {
           {!site.home.hideTitle && <h1>{site.home.title}</h1>}
           <p>{site.home.intro}</p>
           <div className="hero-actions reveal-stagger">
-            <button className="button hero-cta" onClick={onExplore}>
+            <ShopLink to="/collection" className="button hero-cta" onClick={onExplore}>
               {site.home.cta}
-            </button>
+            </ShopLink>
           </div>
         </div>
         {product && (
-          <button className="hero-product-glimpse" type="button" onClick={() => onSelect(product)}>
+          <ShopLink
+            to={'/product/' + product.id}
+            className="hero-product-glimpse"
+            onClick={() => onSelect(product)}
+          >
             <ProductImageFrame
               src={product.previewImage}
               alt={product.name}
@@ -2069,7 +2122,7 @@ function ProductDepthScene({ product, onExplore, onSelect }) {
               <Availability product={product} />
             </span>
             <ArrowRight size={15} />
-          </button>
+          </ShopLink>
         )}
       </div>
     </section>
@@ -2091,18 +2144,19 @@ function NotFoundPage({ onNavigate, unavailable }) {
         )}
       </p>
       <div className="section-cta-row">
-        <button className="button primary" onClick={() => onNavigate('/')}>
+        <ShopLink to="/" className="button primary" onClick={() => onNavigate('/')}>
           {tr('Trang chủ')}
-        </button>
-        <button className="button secondary" onClick={() => onNavigate('/collection')}>
+        </ShopLink>
+        <ShopLink to="/collection" className="button secondary" onClick={() => onNavigate('/collection')}>
           {tr('Khám phá bộ sưu tập')}
-        </button>
+        </ShopLink>
       </div>
     </section>
   )
 }
 
 function Header({
+  onLanguage,
   query,
   setQuery,
   searchOpen,
@@ -2117,7 +2171,8 @@ function Header({
   const nav = visible.filter((m) => !visible.some((parent) => parent.route === m.parent))
   function menuItems(mobile) {
     const link = (m) => (
-      <button
+      <ShopLink
+        to={m.path}
         key={m.path}
         className={(mobile ? 'mobile-menu-link ' : '') + (currentRoute === m.route ? 'is-active' : '')}
         aria-current={currentRoute === m.route ? 'page' : undefined}
@@ -2128,7 +2183,7 @@ function Header({
       >
         {m.label}
         {mobile && <ArrowRight size={18} />}
-      </button>
+      </ShopLink>
     )
     return nav.map((m) => {
       const children = visible.filter((child) => child.parent === m.route)
@@ -2151,13 +2206,14 @@ function Header({
 
   return (
     <header className="site-header">
-      <button
+      <ShopLink
+        to="/"
         className="brand brand-image-link"
         onClick={() => onNavigate('/')}
         aria-label={tr('{0} home', BRAND_NAME)}
       >
         <img className="brand-logo" src={BRAND_LOGO} alt="" aria-hidden="true" />
-      </button>
+      </ShopLink>
       <nav className="desktop-nav" aria-label={tr('Chính')}>
         {menuItems(false)}
       </nav>
@@ -2166,11 +2222,7 @@ function Header({
           <Languages size={17} aria-hidden="true" />
           <span>{language === 'zh' ? '繁中' : language === 'zh-CN' ? '简中' : language.toUpperCase()}</span>
           <ChevronDown size={14} aria-hidden="true" />
-          <select
-            aria-label={tr('Ngôn ngữ')}
-            value={language}
-            onChange={(e) => changeLanguage(e.target.value)}
-          >
+          <select aria-label={tr('Ngôn ngữ')} value={language} onChange={(e) => onLanguage(e.target.value)}>
             {languages.map(([id, name]) => (
               <option key={id} value={id} lang={languageTag[id]}>
                 {name}
@@ -2257,6 +2309,7 @@ function Collection({
   const activeFilterCount = [
     query,
     selectedCategory !== ALL_FILTER,
+    subgroup !== ALL_FILTER,
     selectedOrigin !== ALL_FILTER,
     selectedColor !== ALL_FILTER,
     selectedMetal !== ALL_FILTER,
@@ -2264,6 +2317,11 @@ function Collection({
     sortMode !== 'featured',
   ].filter(Boolean).length
   const showOriginFilter = origins.length > 2
+  const extraCount =
+    [selectedColor, selectedMetal, selectedMood, selectedOrigin].filter((v) => v !== ALL_FILTER).length +
+    Number(sortMode !== 'featured')
+  const extraOnPhone =
+    ['color', 'metal', 'mood', 'sort'].some(mobile) || (showOriginFilter && mobile('origin'))
   const isEditorialView = products.length > 0 && activeFilterCount === 0 && sortMode === 'featured'
   const isCategoryView = selectedCategory !== ALL_FILTER
   const editorialLead = isEditorialView
@@ -2383,67 +2441,77 @@ function Collection({
                     onChange={setSubgroup}
                   />
                 )}
-                <FilterChipGroup
-                  icon={<Gem size={16} />}
-                  label={filters.color}
-                  alwaysVisible={mobile('color')}
-                  options={colors}
-                  value={selectedColor}
-                  onChange={setSelectedColor}
-                  allLabel={tr('Tất cả')}
-                />
-                <FilterChipGroup
-                  icon={<BadgeCheck size={16} />}
-                  label={filters.metal}
-                  alwaysVisible={mobile('metal')}
-                  options={metals}
-                  value={selectedMetal}
-                  onChange={setSelectedMetal}
-                  allLabel={tr('Tất cả')}
-                />
-                <FilterChipGroup
-                  icon={<Sparkles size={16} />}
-                  label={filters.mood}
-                  alwaysVisible={mobile('mood')}
-                  options={moods}
-                  value={selectedMood}
-                  onChange={setSelectedMood}
-                  allLabel={tr('Tất cả')}
-                />
-                {showOriginFilter && (
-                  <div
-                    className={'filter-group' + (mobile('origin') ? '' : ' phone-hide')}
-                    aria-label={tr('Lọc theo bộ sưu tập')}
-                  >
-                    <span className="filter-label">
-                      <MapPin size={16} />
-                      {filters.origin}
-                    </span>
-                    <div className="filter-chips">
-                      {origins.map((origin) => (
-                        <button
-                          key={origin}
-                          type="button"
-                          className={origin === selectedOrigin ? 'filter-chip is-active' : 'filter-chip'}
-                          onClick={() => setSelectedOrigin(origin)}
-                        >
-                          {origin === ALL_FILTER ? tr('Tất cả') : tr(origin)}
-                        </button>
-                      ))}
-                    </div>
+                <details className={'extra-filters' + (extraOnPhone ? '' : ' phone-hide')}>
+                  <summary>
+                    <SlidersHorizontal size={16} /> {tr('Bộ lọc')}
+                    {extraCount > 0 && ' (' + extraCount + ')'}
+                    <ChevronDown size={16} />
+                  </summary>
+                  <div className="extra-options">
+                    <FilterChipGroup
+                      icon={<Gem size={16} />}
+                      label={filters.color}
+                      alwaysVisible={mobile('color')}
+                      options={colors}
+                      optionLabel={(option) => colourLabel(option, language)}
+                      value={selectedColor}
+                      onChange={setSelectedColor}
+                      allLabel={tr('Tất cả')}
+                    />
+                    <FilterChipGroup
+                      icon={<BadgeCheck size={16} />}
+                      label={filters.metal}
+                      alwaysVisible={mobile('metal')}
+                      options={metals}
+                      value={selectedMetal}
+                      onChange={setSelectedMetal}
+                      allLabel={tr('Tất cả')}
+                    />
+                    <FilterChipGroup
+                      icon={<Sparkles size={16} />}
+                      label={filters.mood}
+                      alwaysVisible={mobile('mood')}
+                      options={moods}
+                      value={selectedMood}
+                      onChange={setSelectedMood}
+                      allLabel={tr('Tất cả')}
+                    />
+                    {showOriginFilter && (
+                      <div
+                        className={'filter-group' + (mobile('origin') ? '' : ' phone-hide')}
+                        aria-label={tr('Lọc theo bộ sưu tập')}
+                      >
+                        <span className="filter-label">
+                          <MapPin size={16} />
+                          {filters.origin}
+                        </span>
+                        <div className="filter-chips">
+                          {origins.map((origin) => (
+                            <button
+                              key={origin}
+                              type="button"
+                              className={origin === selectedOrigin ? 'filter-chip is-active' : 'filter-chip'}
+                              onClick={() => setSelectedOrigin(origin)}
+                            >
+                              {origin === ALL_FILTER ? tr('Tất cả') : tr(origin)}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    <label className={'sort-control' + (mobile('sort') ? ' phone-show' : '')}>
+                      <SlidersHorizontal size={16} />
+                      <span>{filters.sort}</span>
+                      <select value={sortMode} onChange={(event) => setSortMode(event.target.value)}>
+                        <option value="featured">
+                          {language === 'vi' ? tr('Nổi bật') : tr('Thiết kế nổi bật')}
+                        </option>
+                        <option value="name">{tr('Tên A-Z')}</option>
+                        <option value="category">{tr('Dòng sản phẩm')}</option>
+                      </select>
+                    </label>
                   </div>
-                )}
-                <label className={'sort-control' + (mobile('sort') ? ' phone-show' : '')}>
-                  <SlidersHorizontal size={16} />
-                  <span>{filters.sort}</span>
-                  <select value={sortMode} onChange={(event) => setSortMode(event.target.value)}>
-                    <option value="featured">
-                      {language === 'vi' ? tr('Nổi bật') : tr('Thiết kế nổi bật')}
-                    </option>
-                    <option value="name">{tr('Tên A-Z')}</option>
-                    <option value="category">{tr('Dòng sản phẩm')}</option>
-                  </select>
-                </label>
+                </details>
               </div>
               <p className="collection-result-count">
                 {tr('{0} / {1} thiết kế', products.length, totalCount)}
@@ -2531,6 +2599,7 @@ function FilterChipGroup({
   options,
   value,
   onChange,
+  optionLabel = tr,
   allLabel = tr('Tất cả'),
 }) {
   if (!options?.length) return null
@@ -2553,7 +2622,7 @@ function FilterChipGroup({
             onClick={() => onChange(option)}
             aria-pressed={option === value}
           >
-            {option === ALL_FILTER ? allLabel : tr(option)}
+            {option === ALL_FILTER ? allLabel : optionLabel(option)}
           </button>
         ))}
       </div>
@@ -2566,7 +2635,7 @@ function FeaturedProductPanel({ product, onSelect }) {
   const mediaStats = getProductMediaStats(product)
 
   return (
-    <button className="collection-feature" type="button" onClick={() => onSelect(product)}>
+    <ShopLink to={'/product/' + product.id} className="collection-feature" onClick={() => onSelect(product)}>
       <ProductImageFrame
         src={product.previewImage}
         alt={product.name}
@@ -2581,7 +2650,7 @@ function FeaturedProductPanel({ product, onSelect }) {
         <span>{product.shortDescription}</span>
         <em>{mediaStats.summary}</em>
       </span>
-    </button>
+    </ShopLink>
   )
 }
 
@@ -2589,14 +2658,16 @@ function CategoryProductRow({ category, products, onSelect }) {
   return (
     <section className="category-section" aria-label={tr(category)}>
       <div className="category-section-heading">
-        <h2>{tr(category)}</h2>
+        <h2>
+          <a href={localizedPath(publicPath(getCategoryPath(category)))}>{tr(category)}</a>
+        </h2>
         <span>{products.length}</span>
       </div>
       <div className="category-product-row">
         {products.map((product) => (
-          <button
+          <ShopLink
+            to={'/product/' + product.id}
             key={product.id}
-            type="button"
             className="category-product-card"
             data-testid={`category-product-${product.id}`}
             onClick={() => onSelect(product)}
@@ -2608,7 +2679,7 @@ function CategoryProductRow({ category, products, onSelect }) {
               sizes="(max-width: 860px) 45vw, 18vw"
             />
             <span>{product.name}</span>
-          </button>
+          </ShopLink>
         ))}
       </div>
     </section>
@@ -2665,7 +2736,8 @@ function ProductCard({ product, active = false, onSelect, depthIndex = 0 }) {
   const mediaStats = getProductMediaStats(product)
 
   return (
-    <button
+    <ShopLink
+      to={'/product/' + product.id}
       className={`product-card reveal-card ${active ? 'is-active' : ''}`}
       data-testid={`product-card-${product.id}`}
       style={{ '--card-depth': cardDepth, '--card-angle': `${depthIndex % 2 ? '-1.25deg' : '0.9deg'}` }}
@@ -2685,7 +2757,7 @@ function ProductCard({ product, active = false, onSelect, depthIndex = 0 }) {
         <strong>{product.name}</strong>
         <Availability product={product} />
       </span>
-    </button>
+    </ShopLink>
   )
 }
 
@@ -2912,7 +2984,12 @@ function DetailSection({ product, matchedProducts, onSelect, onBack }) {
                 </div>
                 <article className="detail-copy">
                   <p className="detail-category">{tr(product.category)}</p>
-                  <h1 data-testid="detail-title">{product.name}</h1>
+                  <h1
+                    data-testid="detail-title"
+                    className={/[^\s]{13,}/.test(product.name) ? 'long-name' : undefined}
+                  >
+                    {product.name}
+                  </h1>
                   <Availability product={product} />
                   <p className="detail-intro">{product.fullDescription}</p>
                   <div className="detail-facts" aria-label={tr('Thông tin nhanh')}>
@@ -3030,7 +3107,7 @@ function DisclosureItem({ title, children, defaultOpen = false }) {
 
 function MatchProductCard({ item, reason, signals = [], onSelect }) {
   return (
-    <button className="match-product-card" type="button" onClick={() => onSelect(item)}>
+    <ShopLink to={'/product/' + item.id} className="match-product-card" onClick={() => onSelect(item)}>
       <ProductImageFrame
         src={item.previewImage}
         alt={item.name}
@@ -3052,7 +3129,7 @@ function MatchProductCard({ item, reason, signals = [], onSelect }) {
           </span>
         )}
       </span>
-    </button>
+    </ShopLink>
   )
 }
 
@@ -3293,7 +3370,9 @@ function Footer({ onNavigate }) {
             {contactPage.message}
           </a>
         )}
-        <button onClick={() => onNavigate('/')}>{contactPage.back}</button>
+        <ShopLink to="/" onClick={() => onNavigate('/')}>
+          {contactPage.back}
+        </ShopLink>
       </div>
     </footer>
   )

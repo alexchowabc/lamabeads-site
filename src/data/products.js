@@ -60,9 +60,10 @@ const normalizeProduct = (product) => {
   }
 }
 
-export const products = (previewProducts ?? productContent)
-  .filter((item) => !item.archived)
-  .map(normalizeProduct)
+export const rawProducts = (previewProducts ?? (import.meta.env?.PROD ? [] : productContent)).filter(
+  (item) => !item.archived,
+)
+export const products = rawProducts.map(normalizeProduct)
 
 export const productProfiles = Object.fromEntries(products.map((product) => [product.id, product.profile]))
 
